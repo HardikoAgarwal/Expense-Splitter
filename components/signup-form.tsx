@@ -7,9 +7,9 @@ import { Notice } from "@/components/notice"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
-export type SignupValues = { name: string; email: string; password: string }
+export type SignupValues = { name: string; email: string; password: string; website?: string }
 
-/** Name, email and password for someone creating their own account from an invite. */
+/** Name, email and password for someone creating their own account. */
 export function SignupForm({
   onSubmit,
   pending,
@@ -26,13 +26,14 @@ export function SignupForm({
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [website, setWebsite] = useState("")
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
 
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault()
-        onSubmit({ name, email, password })
+        onSubmit({ name, email, password, website })
       }}
       className="space-y-4"
     >
@@ -74,6 +75,10 @@ export function SignupForm({
           placeholder="At least 8 characters"
           className="h-12 rounded-[12px] px-3.5 text-base"
         />
+      </div>
+      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="su-website">Website</label>
+        <input id="su-website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
       </div>
       {error ? <Notice tone="negative" title="Could not create account">{error}</Notice> : null}
       <Button

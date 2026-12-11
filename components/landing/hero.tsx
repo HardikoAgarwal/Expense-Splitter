@@ -93,8 +93,8 @@ export function Hero() {
             {HERO.sub}
           </p>
           <div className="lp-fade-up mt-9 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: 4 }}>
-            <Link href="/login" className="lp-pill lp-pill-solid h-13 px-8 text-[15px]">
-              Sign in
+            <Link href="/signup" className="lp-pill lp-pill-solid h-13 px-8 text-[15px]">
+              Get started free
             </Link>
             <a
               href="#how"

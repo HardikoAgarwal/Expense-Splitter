@@ -2,7 +2,10 @@ import type { MetadataRoute } from "next"
 
 import { siteUrl } from "@/lib/site"
 
-// Only the public landing page belongs in search. Everything else is private or single-use.
+// The landing page and sign-up belong in search. Everything else is private or single-use.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${siteUrl()}/`, changeFrequency: "monthly", priority: 1 }]
+  return [
+    { url: `${siteUrl()}/`, changeFrequency: "monthly", priority: 1 },
+    { url: `${siteUrl()}/signup`, changeFrequency: "yearly", priority: 0.6 },
+  ]
 }

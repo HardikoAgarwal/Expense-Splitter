@@ -1,16 +1,13 @@
 import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 
-const PUBLIC_PREFIXES = ["/offline.html", "/login", "/join", "/invite", "/welcome", "/forgot-password", "/reset-password"]
+const PUBLIC_PREFIXES = ["/offline.html", "/login", "/signup", "/join", "/invite", "/welcome", "/forgot-password", "/reset-password"]
 
 function isPublic(pathname: string) {
   return pathname === "/" || PUBLIC_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
 }
 
 export async function updateSupabaseSession(request: NextRequest) {
-  if (request.nextUrl.pathname === "/signup" || request.nextUrl.pathname.startsWith("/signup/")) {
-    return NextResponse.redirect(new URL("/login", request.url))
-  }
   let response = NextResponse.next({ request })
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -59,13 +56,7 @@ export async function updateSupabaseSession(request: NextRequest) {
     return NextResponse.redirect(url)
   }
 
-  if (pathname === "/signup" || pathname.startsWith("/signup/")) {
-    const url = request.nextUrl.clone()
-    url.pathname = "/login"
-    return NextResponse.redirect(url)
-  }
-
-  if (user && (pathname === "/login" || pathname === "/forgot-password")) {
+  if (user && (pathname === "/login" || pathname === "/signup" || pathname === "/forgot-password")) {
     return NextResponse.redirect(new URL("/groups", request.url))
   }
 
@@ -74,9 +65,6 @@ export async function updateSupabaseSession(request: NextRequest) {
 
 export function updateDemoSession(request: NextRequest) {
   const { pathname } = request.nextUrl
-  if (pathname === "/signup" || pathname.startsWith("/signup/")) {
-    return NextResponse.redirect(new URL("/login", request.url))
-  }
   const signedIn = Boolean(request.cookies.get("hissa_session")?.value)
   if (!signedIn && !isPublic(pathname)) {
     const url = request.nextUrl.clone()

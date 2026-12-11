@@ -9,9 +9,7 @@ export type AccessProfile = {
 
 /** Why this profile cannot sign in, or null when access is allowed. */
 export function signInBlockReason(profile: AccessProfile | null): string | null {
-  if (!profile || (!profile.invited && !profile.isAdmin)) {
-    return "Access is by invite only"
-  }
+  if (!profile) return "We could not find that account"
   if (profile.disabled) return "This account is disabled"
   return null
 }
@@ -28,7 +26,7 @@ export const MEMBER_INVITE_LIMIT = 20
 export const GROUP_INVITE_USE_LIMIT = 20
 
 export function inviteBlockReason(actor: AccessProfile | null): string | null {
-  if (!actor || actor.disabled || (!actor.invited && !actor.isAdmin)) return "You cannot invite people right now"
+  if (!actor || actor.disabled) return "You cannot invite people right now"
   return null
 }
 

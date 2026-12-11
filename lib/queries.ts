@@ -30,8 +30,10 @@ export async function signIn(email: string, password: string) {
   return user
 }
 
-export async function register() {
-  throw new Error("Access is by invite only")
+/** Open registration: anyone can create an account, then they are signed in. */
+export async function signUp(input: { name: string; email: string; password: string }) {
+  const email = isDemoMode() ? await demo.createInvitedUser(input) : await accounts.createInvitedUser(input)
+  return signIn(email, input.password)
 }
 
 async function actorOrThrow() {

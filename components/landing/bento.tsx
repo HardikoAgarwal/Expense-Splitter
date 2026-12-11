@@ -115,7 +115,7 @@ function PrivateCard() {
   return (
     <>
       <PhoneStage shots={[{ src: "/landing/members.jpg", alt: "Group settings with members and admin controls" }]} />
-      <Chip className="top-10 left-4" tone="green"><LockIcon className="size-3.5" /> Invite only</Chip>
+      <Chip className="top-10 left-4" tone="green"><LockIcon className="size-3.5" /> Private group</Chip>
       <div className="absolute top-24 left-4 z-10 flex -space-x-2">
         {["AM", "MS", "KR"].map((n, i) => (
           <span key={n} style={{ ["--delay" as string]: `${i * 0.5}s` }} className="lp-loop flex size-9 items-center justify-center rounded-full text-[0.65rem] font-semibold text-white ring-2 ring-white" >
@@ -204,7 +204,7 @@ export function Bento() {
           <Card index={2} className="md:col-span-2" tint="radial-gradient(90% 80% at 50% 0%, #d4e6ee, transparent 70%), linear-gradient(180deg,#eaf3f7,#f8fbfc)" title="Settle up, with a nod" body="Pay over UPI, mark it paid, and the other person approves once it lands.">
             <SettleCard />
           </Card>
-          <Card index={4} className="md:col-span-2" tint="radial-gradient(90% 80% at 50% 0%, #e7d3ea, transparent 70%), linear-gradient(180deg,#f4eaf6,#fbf8fc)" title="Private by design" body="Invite only. Nobody joins your group without a link from you.">
+          <Card index={4} className="md:col-span-2" tint="radial-gradient(90% 80% at 50% 0%, #e7d3ea, transparent 70%), linear-gradient(180deg,#f4eaf6,#fbf8fc)" title="Private by design" body="Anyone can sign up, but nobody sees your group unless you share its link or code.">
             <PrivateCard />
           </Card>
           <Card index={3} className="md:col-span-4" tint="radial-gradient(80% 90% at 80% 0%, #dcebd0, transparent 70%), radial-gradient(60% 70% at 10% 30%, #f3e6c6, transparent 70%), linear-gradient(180deg,#f2f7ec,#fafcf7)" title="A monthly summary that explains itself" body="Where the month went, by category, with your share and what you paid on top.">

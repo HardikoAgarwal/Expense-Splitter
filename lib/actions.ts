@@ -46,8 +46,10 @@ export async function signInAction(email: string, password: string) {
   return run(() => queries.signIn(email, password))
 }
 
-export async function signUpAction() {
-  return { ok: false as const, error: "Access is by invite only" }
+export async function signUpAction(input: { name: string; email: string; password: string; website?: string }) {
+  // A hidden field real people never fill in: bots do.
+  if (input.website) return { ok: false as const, error: "Could not create your account" }
+  return run(() => queries.signUp(input))
 }
 
 export async function createAccountAction(input: { email: string; displayName: string }) {

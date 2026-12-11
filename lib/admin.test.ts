@@ -7,14 +7,17 @@ const stranger = { id: "stranger", isAdmin: false, disabled: false, invited: fal
 const disabled = { id: "disabled", isAdmin: false, disabled: true, invited: true }
 
 describe("sign-in access", () => {
-  it("allows invited people and the admin", () => {
+  it("allows any active account and the admin", () => {
     expect(signInBlockReason(member)).toBeNull()
     expect(signInBlockReason(admin)).toBeNull()
   })
 
-  it("blocks anyone the admin did not invite", () => {
-    expect(signInBlockReason(null)).toMatch(/invite only/)
-    expect(signInBlockReason(stranger)).toMatch(/invite only/)
+  it("lets people who registered themselves in", () => {
+    expect(signInBlockReason(stranger)).toBeNull()
+  })
+
+  it("blocks a missing account", () => {
+    expect(signInBlockReason(null)).toMatch(/find that account/)
   })
 
   it("blocks a disabled account even if they were invited", () => {

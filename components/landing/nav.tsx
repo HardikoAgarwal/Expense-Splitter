@@ -73,8 +73,11 @@ export function LandingNav() {
         </ul>
 
         <div className="flex items-center gap-1.5">
-          <Link href="/login" className="group/cta lp-pill h-10 bg-[var(--lp-accent)] pr-2 pl-5 text-sm text-white shadow-[0_8px_20px_-8px_rgba(31,107,74,0.7)] hover:bg-[#185a3d]">
+          <Link href="/login" className="hidden h-10 items-center px-3 text-sm font-medium text-[var(--lp-text)] hover:text-[var(--lp-accent)] lg:inline-flex">
             Sign in
+          </Link>
+          <Link href="/signup" className="group/cta lp-pill h-10 bg-[var(--lp-accent)] pr-2 pl-5 text-sm text-white shadow-[0_8px_20px_-8px_rgba(31,107,74,0.7)] hover:bg-[#185a3d]">
+            Get started
             <span className="flex size-6 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover/cta:translate-x-0.5">
               <ArrowRightIcon className="size-3.5" aria-hidden />
             </span>
@@ -106,6 +109,11 @@ export function LandingNav() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link href="/login" className="block rounded-2xl px-4 py-3.5 text-base font-medium hover:bg-[rgba(20,50,35,0.05)]">
+                Sign in
+              </Link>
+            </li>
           </ul>
         ) : null}
       </nav>

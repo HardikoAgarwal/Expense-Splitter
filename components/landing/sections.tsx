@@ -372,6 +372,7 @@ export function Closing() {
     [
       "Account",
       [
+        ["Create account", "/signup"],
         ["Sign in", "/login"],
         ["Forgot password", "/forgot-password"],
       ],
@@ -402,15 +403,15 @@ export function Closing() {
             <p className="mt-5 max-w-md text-white/75">{CLOSING.sub}</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
-                href="/login"
+href="/signup"
                 className="lp-pill h-14 bg-white px-9 text-[15px] text-[#0a3624] hover:bg-[#eafff3]"
               >
-                Sign in
+                Create free account
                 <ArrowUpRightIcon className="size-4" aria-hidden />
               </Link>
-              <span className="lp-mono rounded-full px-4 py-3 text-white/70 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.22)]">
-                Invite only
-              </span>
+              <Link href="/login" className="lp-pill h-14 px-8 text-[15px] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.3)] hover:bg-white/10">
+                Sign in
+              </Link>
             </div>
           </div>
           <div className="relative mx-auto -mb-24 h-[min(78vw,400px)] w-full max-w-[560px] md:mt-16 md:mb-0 md:h-[470px] md:translate-y-14">
@@ -467,10 +468,10 @@ export function Closing() {
               </a>
             ))}
             <Link
-              href="/login"
+              href="/signup"
               className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#0a3624] transition-colors hover:bg-[#eafff3]"
             >
-              Sign in
+              Get started
             </Link>
           </nav>
           <div className="mx-auto grid max-w-6xl gap-12 px-6 pt-12 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">

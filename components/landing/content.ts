@@ -11,13 +11,13 @@ export const HERO = {
   lines: [["Split", "the", "bill."], ["Keep", "the", "peace."]],
   serifWord: "peace.",
   sub: "One shared ledger for your flat, your trip or your friend group. Everyone sees who paid and who owes, and settles up over UPI without the awkward maths.",
-  note: "Invite only. Ask someone in your group for a link.",
+  note: "Free to use. Create an account in under a minute.",
 }
 
 export const READOUTS = [
   { k: "Accuracy", v: "Paise-exact" },
   { k: "Settle up", v: "UPI, one tap" },
-  { k: "Access", v: "Invite only" },
+  { k: "Price", v: "Free" },
   { k: "Install", v: "Home screen app" },
 ]
 
@@ -77,12 +77,13 @@ export const JOURNEY = {
 export const CLOSING = {
   title: "Keep the peace. Split the rest.",
   titleSerif: "peace.",
-  sub: "Already have an invite? Sign in and pick up where your group left off.",
+  sub: "Create a free account in under a minute, or sign in and pick up where your group left off.",
 }
 
 export const FAQ = [
   { q: "Is Hissa free?", a: "Yes. Hissa is free to use for your groups, with no ads and no limits on expenses." },
-  { q: "How do I join a group?", a: "Hissa is invite only. Someone in the group shares a link or a short code, and you create your account from that invite." },
+  { q: "How do I get started?", a: "Create an account with your name, email and a password, then start a group for your flat or trip. To bring others in, share the group link or its short code." },
+  { q: "Is my group private?", a: "Yes. Anyone can create an account, but nobody sees a group unless they join it with its link or code." },
   { q: "How does settling up work?", a: "Pay the other person over UPI, then mark it paid in Hissa. They check they received it and approve, and both balances update." },
   { q: "Can I split unevenly?", a: "Yes. Split equally, by exact amounts, or only among the people who shared the cost. Shares are stored in whole paise so totals always add up." },
   { q: "Does it work on my phone?", a: "Hissa is built for phones. Add it to your home screen to use it like an app, and it keeps working when your signal drops." },

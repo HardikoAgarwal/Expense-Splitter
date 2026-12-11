@@ -1,7 +1,9 @@
-# Hissa keeps public sign-up off. People get in only when an admin creates them.
+# Anyone can register in Hissa, but only through the app: the sign-up page calls a server
+# action that creates the account with the service role. Supabase's own public sign-up
+# endpoint stays off so nobody can hit the Auth API directly with the anon key.
 # `supabase db push` does not change Auth settings on a hosted project.
-# In the dashboard: Authentication → Sign In / Providers → Email → turn off
-# "Allow new users to sign up". For local `supabase start`, this file is the switch.
+# In the dashboard: Authentication → Sign In / Providers → Email → keep
+# "Allow new users to sign up" turned off. For local `supabase start`, this file is the switch.
 
 project_id = "hissa"
 

@@ -44,7 +44,7 @@ export function AuthScreen({ next, demo }: { next: string; demo: boolean }) {
             One shared ledger for your flat. Everyone sees who paid, who owes, and settles up without the awkward maths.
           </p>
         </div>
-        <p className="text-sm text-white/60">Invite only · Private to your group</p>
+        <p className="text-sm text-white/60">Free · Private to your group</p>
       </aside>
     <main
       id="main"
@@ -56,7 +56,7 @@ export function AuthScreen({ next, demo }: { next: string; demo: boolean }) {
           <span className="lg:hidden">Hissa</span>
           <span className="hidden lg:inline">Welcome back</span>
         </h1>
-        <p className="mt-3 text-sm text-muted-foreground">Invite only. Sign in with the account your admin made for you.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Sign in to pick up where your group left off.</p>
       </div>
 
       <form onSubmit={submit} className="mt-2 space-y-4">
@@ -94,6 +94,12 @@ export function AuthScreen({ next, demo }: { next: string; demo: boolean }) {
           Forgot password?
         </Link>
       </form>
+      <p className="mt-6 text-center text-sm text-muted-foreground">
+        New to Hissa?{" "}
+        <Link href={next === "/groups" ? "/signup" : `/signup?next=${encodeURIComponent(next)}`} className="font-medium text-foreground underline">
+          Create an account
+        </Link>
+      </p>
 
       {demo ? (
         <div className="mt-auto space-y-3 lg:mt-10">

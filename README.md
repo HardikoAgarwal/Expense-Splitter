@@ -13,7 +13,7 @@ If Supabase env vars are missing, the app runs against a local JSON ledger in `.
 | Aarav Mehta | aarav@hissa.app | demo1234 |
 | Meera Shah | meera@hissa.app | demo1234 |
 
-Aarav is the admin. There is no public sign-up: he creates every other account from People. Sign out and sign in as Meera to approve a payment. Group invite codes `FLAT4B7K` and `TRIP9K2M` work only after someone already has an account.
+Aarav is the admin. Anyone can register from `/signup`; Aarav can also create accounts from People. Sign out and sign in as Meera to approve a payment. Group invite codes `FLAT4B7K` and `TRIP9K2M` work only after someone already has an account.
 
 ```bash
 npm install
@@ -25,7 +25,7 @@ Open http://localhost:3847.
 ## Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Turn off public sign-up. In the dashboard open Authentication → Sign In / Providers → Email and disable “Allow new users to sign up”. The same switch is `enable_signup = false` in `supabase/config.toml` for a local Supabase stack. `supabase db push` does not change this Auth setting.
+2. Keep Supabase’s own public sign-up off (registration goes through the app’s `/signup` page, which uses the service role). In the dashboard open Authentication → Sign In / Providers → Email and disable “Allow new users to sign up”. The same switch is `enable_signup = false` in `supabase/config.toml` for a local Supabase stack. `supabase db push` does not change this Auth setting.
 3. You can leave email confirmation off so an invited person can sign in with the temporary password immediately. The seed script confirms its own users either way.
 4. Install the [Supabase CLI](https://supabase.com/docs/guides/cli) and link the project:
 
@@ -68,7 +68,7 @@ set is_admin = true, invited = true
 where lower(email) = lower('you@example.com');
 ```
 
-People who are not invited, or whose account is disabled, cannot sign in. Anyone with an account can create a group and becomes that group's admin. Group invite links only add someone who already has an account.
+Anyone can register, and only an account an admin has disabled cannot sign in. Anyone with an account can create a group and becomes that group's admin. Group invite links add people to a group, and a person without an account can create one from the link.
 
 `NEXT_PUBLIC_APP_URL` is the address put into the messages an admin copies or shares. Use your Vercel URL in production.
 

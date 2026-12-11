@@ -45,7 +45,7 @@ export function Story() {
       shots.forEach((sh, i) => {
         const d = i - index
         const ad = Math.min(Math.abs(d), 2)
-        sh.style.transform = `translate3d(${(-50 + d * 100).toFixed(1)}%, ${ad * 2.5}%, 0) scale(${(1 - 0.12 * ad).toFixed(2)})`
+        sh.style.transform = `translate3d(${(-50 + d * 98).toFixed(1)}%, ${ad * 2.5}%, 0) scale(${ad === 0 ? 1.08 : 0.8})`
         sh.style.opacity = ad === 0 ? "1" : ad === 1 ? "0.6" : "0"
         sh.style.zIndex = String(10 - ad * 3)
       })
@@ -53,13 +53,35 @@ export function Story() {
       labels.forEach((l, i) => (l.style.opacity = i === index ? "1" : "0.55"))
     }
 
-    const stop = drive(el, (p) => {
+    // Cursor: the phones tilt toward the pointer and drift a little, so the stage feels alive.
+    const tilts = [...el.querySelectorAll<HTMLElement>("[data-tilt]")]
+    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect()
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2
+      const ny = ((e.clientY - Math.max(0, r.top)) / window.innerHeight - 0.5) * 2
+      tilts.forEach((t, i) => {
+        const on = i === current
+        t.style.transform = `perspective(1100px) rotateY(${(nx * (on ? 9 : 4)).toFixed(2)}deg) rotateX(${(-ny * (on ? 6 : 3)).toFixed(2)}deg) translate3d(${(nx * (on ? -8 : -14)).toFixed(1)}px, ${(ny * -6).toFixed(1)}px, 0)`
+      })
+    }
+    const leave = () => tilts.forEach((t) => (t.style.transform = ""))
+    if (fine) {
+      el.addEventListener("pointermove", move)
+      el.addEventListener("pointerleave", leave)
+    }
+
+    const stopDrive = drive(el, (p) => {
       const index = Math.min(count - 1, Math.max(0, Math.floor(p * count * 0.9999)))
       if (index === current) return
       current = index
       show(index)
     })
-    return stop
+    return () => {
+      stopDrive()
+      el.removeEventListener("pointermove", move)
+      el.removeEventListener("pointerleave", leave)
+    }
   }, [])
 
   const goTo = (i: number) => {
@@ -93,10 +115,12 @@ export function Story() {
               ))}
             </div>
 
-            <div className="order-1 relative mx-auto h-[min(44svh,470px)] lg:order-2 lg:h-[min(66svh,640px)]" style={{ aspectRatio: "390 / 895" }}>
+            <div className="order-1 relative mx-auto h-[min(44svh,470px)] lg:order-2 lg:h-[min(70svh,680px)]" style={{ aspectRatio: "390 / 895" }}>
               {SCREENS.map((s, i) => (
-                <div key={s.src} data-shot className={`absolute top-0 left-1/2 h-full w-full ${SLIDE}`} style={{ opacity: i === 0 ? 1 : 0.6, transform: `translate3d(${-50 + i * 100}%, 0, 0)` }}>
-                  <Phone src={s.src} alt={s.alt} priority={i === 0} className="h-full w-full" />
+                <div key={s.src} data-shot onClick={() => goTo(i)} className={`absolute top-0 left-1/2 h-full w-full ${SLIDE}`} style={{ opacity: i === 0 ? 1 : 0.6, transform: `translate3d(${-50 + i * 98}%, 0, 0)` }}>
+                  <div data-tilt className="h-full w-full transition-transform duration-300 ease-out will-change-transform">
+                    <Phone src={s.src} alt={s.alt} priority={i === 0} className="h-full w-full" />
+                  </div>
                 </div>
               ))}
             </div>

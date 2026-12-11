@@ -26,7 +26,6 @@ export function Story() {
   useEffect(() => {
     const el = section.current
     if (!el) return
-    const phone = el.querySelector<HTMLElement>("[data-phone]")
     const copy = [...el.querySelectorAll<HTMLElement>("[data-copy]")]
     const notes = [...el.querySelectorAll<HTMLElement>("[data-note]")]
     const shots = [...el.querySelectorAll<HTMLElement>("[data-shot]")]
@@ -48,15 +47,16 @@ export function Story() {
         n.style.opacity = w.toFixed(3)
         n.style.transform = `translate3d(${((1 - w) * 24).toFixed(1)}px, 0, 0)`
       })
+      // A carousel on the scroll: neighbours stand either side of the active screen, smaller and fainter.
       shots.forEach((sh, i) => {
-        const w = weight(i)
-        const d = u - (i + 0.5)
-        sh.style.opacity = w.toFixed(3)
-        sh.style.transform = `translate3d(0, ${(-d * 46).toFixed(1)}px, 0) scale(${(0.94 + 0.06 * w).toFixed(3)})`
+        const d = i + 0.5 - u
+        const ad = Math.min(Math.abs(d), 1.7)
+        sh.style.transform = `translate3d(${(-50 + d * 106).toFixed(2)}%, ${(ad * 2.5).toFixed(2)}%, 0) scale(${(1 - 0.15 * ad).toFixed(3)})`
+        sh.style.opacity = (1 - 0.62 * Math.min(ad, 1) - 0.38 * range(ad, 1, 1.7)).toFixed(3)
+        sh.style.zIndex = String(Math.round((2 - ad) * 10))
       })
       bars.forEach((b, i) => (b.style.transform = `scaleX(${clamp(u - i).toFixed(3)})`))
       labels.forEach((l, i) => (l.style.opacity = (0.4 + 0.6 * weight(i)).toFixed(3)))
-      if (phone) phone.style.transform = `perspective(1600px) rotateY(${(-6 + smoothstep(p) * 12).toFixed(2)}deg)`
     })
   }, [])
 
@@ -70,7 +70,7 @@ export function Story() {
           </h2>
         </div>
 
-        <div className="grid w-full max-w-5xl flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
+        <div className="grid w-full max-w-5xl flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_640px_minmax(0,1fr)] lg:gap-4">
           <div className="relative order-2 h-[8.5rem] lg:order-1 lg:h-56">
             {STAGE.steps.map((step, i) => (
               <div key={step.n} data-copy className="absolute inset-0 flex flex-col justify-center text-center will-change-transform lg:items-end lg:text-right" style={{ opacity: i === 0 ? 1 : 0 }}>
@@ -81,14 +81,12 @@ export function Story() {
             ))}
           </div>
 
-          <div className="order-1 mx-auto h-[min(42svh,440px)] lg:order-2 lg:h-[min(60svh,580px)]" style={{ aspectRatio: "390 / 895" }}>
-            <div data-phone className="relative h-full w-full will-change-transform">
-              {SCREENS.map((s, i) => (
-                <div key={s.src} data-shot className="absolute inset-0 will-change-transform" style={{ opacity: i === 0 ? 1 : 0 }}>
-                  <Phone src={s.src} alt={s.alt} priority={i === 0} className="h-full w-full" />
-                </div>
-              ))}
-            </div>
+          <div className="order-1 relative mx-auto h-[min(44svh,460px)] w-full max-w-[560px] [mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)] lg:order-2 lg:h-[min(66svh,640px)] lg:w-[640px] lg:max-w-none">
+            {SCREENS.map((s, i) => (
+              <div key={s.src} data-shot className="absolute top-0 left-1/2 h-full will-change-transform" style={{ aspectRatio: "390 / 895", opacity: i === 0 ? 1 : 0.4 }}>
+                <Phone src={s.src} alt={s.alt} priority={i === 0} className="h-full w-full" />
+              </div>
+            ))}
           </div>
 
           <div className="relative order-3 hidden h-24 lg:block">

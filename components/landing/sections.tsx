@@ -303,7 +303,7 @@ export function Closing() {
         <div aria-hidden className="lp-spot absolute -top-24 -left-20 size-[26rem] rounded-full bg-[#7be0ae]/25 blur-3xl" />
         <div aria-hidden className="lp-spot absolute -right-24 bottom-24 size-[28rem] rounded-full bg-[#f3e3bd]/20 blur-3xl" style={{ ["--delay" as string]: "-6s" }} />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 overflow-hidden px-6 pt-20 sm:px-8 md:grid-cols-[1.2fr_0.8fr] md:pt-0">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 overflow-hidden px-6 pt-20 sm:px-8 md:grid-cols-[1fr_1fr] md:pt-0">
           <div className="pb-2 md:py-28">
             <h2 id="closing-title" className="lp-display max-w-xl text-[clamp(2.4rem,5.8vw,4.8rem)] text-white">
               Keep the <span className="lp-serif">peace.</span> Split the rest.
@@ -317,13 +317,28 @@ export function Closing() {
               <span className="lp-mono rounded-full px-4 py-3 text-white/70 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.22)]">Invite only</span>
             </div>
           </div>
-          <div className="relative mx-auto -mb-28 h-[min(72vw,390px)] md:mt-20 md:mb-0 md:h-[460px] md:translate-y-16" style={{ aspectRatio: "390 / 895" }}>
-            <Phone src="/landing/balances.jpg" alt="The balances screen in Hissa" className="h-full w-full" />
+          <div className="relative mx-auto -mb-24 h-[min(78vw,400px)] w-full max-w-[560px] md:mt-16 md:mb-0 md:h-[470px] md:translate-y-14">
+            {[
+              { src: "/landing/summary.jpg", alt: "The monthly summary in Hissa", cls: "left-[2%] top-[9%] h-[88%] -rotate-[7deg] opacity-90" },
+              { src: "/landing/activity.jpg", alt: "The activity feed in Hissa", cls: "right-[2%] top-[9%] h-[88%] rotate-[7deg] opacity-90" },
+              { src: "/landing/balances.jpg", alt: "The balances screen in Hissa", cls: "left-1/2 top-0 z-10 h-full -translate-x-1/2" },
+            ].map((shot) => (
+              <div key={shot.src} className={`absolute ${shot.cls}`} style={{ aspectRatio: "390 / 895" }}>
+                <Phone src={shot.src} alt={shot.alt} className="h-full w-full" />
+              </div>
+            ))}
           </div>
         </div>
 
         <footer className="relative border-t border-white/12">
-          <div className="mx-auto grid max-w-6xl gap-12 px-6 pt-14 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
+          <nav aria-label="Menu" className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-6 pt-10 sm:px-8">
+            <span className="lp-mono mr-2 text-white/40">Menu</span>
+            {[["How it works", "#how"], ["Features", "#features"], ["Who it's for", "#for"], ["Questions", "#faq"]].map(([label, href]) => (
+              <a key={label} href={href} className="rounded-full px-4 py-2 text-sm text-white/85 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)] transition-colors hover:bg-white hover:text-[#0a3624]">{label}</a>
+            ))}
+            <Link href="/login" className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#0a3624] transition-colors hover:bg-[#eafff3]">Sign in</Link>
+          </nav>
+          <div className="mx-auto grid max-w-6xl gap-12 px-6 pt-12 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
             <div className="max-w-xs">
               <div className="flex items-center gap-2.5 text-white">
                 <Mark className="size-10" />

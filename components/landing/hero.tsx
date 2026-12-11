@@ -107,9 +107,14 @@ export function Hero() {
               <ArrowDownIcon className="size-4" aria-hidden />
             </a>
           </div>
-          <p className="lp-fade-up mt-5 text-sm text-[var(--lp-faint)]" style={{ ["--d" as string]: 5 }}>
-            {HERO.note}
-          </p>
+          <div className="lp-fade-up mt-7 flex items-center gap-3" style={{ ["--d" as string]: 5 }}>
+            <div className="flex -space-x-2">
+              {["#1f6b4a", "#2b4a6b", "#8a5a2b", "#6b2b4a"].map((bg, i) => (
+                <span key={i} style={{ background: bg }} className="flex size-8 items-center justify-center rounded-full text-[0.65rem] font-semibold text-white ring-2 ring-[var(--lp-bg)]">{"AMKT"[i]}</span>
+              ))}
+            </div>
+            <p className="text-sm text-[var(--lp-muted)]">{HERO.note}</p>
+          </div>
         </div>
 
         <HeroVisual />
@@ -128,37 +133,44 @@ export function Hero() {
 }
 
 function HeroVisual() {
+  const live = "lp-loop absolute z-10 flex items-center gap-3 rounded-[20px] bg-white px-4 py-3 shadow-[inset_0_0_0_1px_var(--lp-line),0_22px_44px_-18px_rgba(20,50,35,0.5)]"
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px] lg:max-w-none" aria-hidden>
-      <div data-depth className="absolute inset-y-0 left-1/2 w-[58%] -translate-x-1/2 will-change-transform">
-        <div className="lp-float h-full" style={{ animationDelay: "-3s" }}>
-          <Phone src="/landing/group.jpg" alt="" priority className="h-full w-full" />
+    <div className="relative mx-auto aspect-[4/4.7] w-full max-w-[460px] lg:max-w-none" aria-hidden>
+      <div className="absolute inset-[6%] rounded-full opacity-80 blur-3xl" style={{ background: "radial-gradient(closest-side, rgba(31,107,74,0.28), transparent), radial-gradient(40% 40% at 85% 85%, rgba(243,227,189,0.9), transparent)" }} />
+
+      <div data-depth className="absolute top-[10%] left-[2%] w-[50%] will-change-transform">
+        <div className="lp-float" style={{ animationDelay: "-4s" }}>
+          <Phone src="/landing/balances.jpg" alt="" className="w-full -rotate-6 opacity-95" />
+        </div>
+      </div>
+      <div data-depth className="absolute top-0 right-[2%] w-[56%] will-change-transform">
+        <div className="lp-float" style={{ animationDelay: "-1s" }}>
+          <Phone src="/landing/group.jpg" alt="" priority className="w-full rotate-3" />
         </div>
       </div>
 
-      <div data-depth className="absolute top-[44%] right-[-3%] will-change-transform sm:right-[2%]">
-        <div className="lp-float lp-card flex items-center gap-3 rounded-[20px] px-4 py-3" style={{ animationDelay: "-1s" }}>
-          <span className="flex size-9 items-center justify-center rounded-full bg-[var(--lp-accent)] text-white">
-            <CheckIcon className="size-5" />
-          </span>
-          <div>
+      <div data-depth className="absolute top-[52%] right-[-4%] will-change-transform sm:right-[0%]">
+        <div style={{ ["--delay" as string]: "0s" }} className={`${live} top-0 right-0`}>
+          <span className="flex size-9 items-center justify-center rounded-full bg-[var(--lp-accent)] text-white"><CheckIcon className="size-5" /></span>
+          <div className="whitespace-nowrap">
             <p className="text-sm font-semibold">Meera paid ₹8,000</p>
             <p className="text-xs text-[var(--lp-muted)]">Approved just now</p>
           </div>
         </div>
-      </div>
-
-      <div data-depth className="absolute top-[18%] left-[-3%] will-change-transform sm:left-[0%]">
-        <div className="lp-float lp-card rounded-[18px] px-4 py-2.5" style={{ animationDelay: "-5s" }}>
-          <p className="lp-mono text-[var(--lp-accent)]">New expense</p>
-          <p className="mt-0.5 text-sm font-medium">Wi-Fi bill · ₹1,600</p>
+        <div style={{ ["--delay" as string]: "4.5s" }} className={`${live} top-0 right-0`}>
+          <span className="flex size-9 items-center justify-center rounded-full bg-[var(--lp-accent)] text-white"><CheckIcon className="size-5" /></span>
+          <div className="whitespace-nowrap">
+            <p className="text-sm font-semibold">Kabir paid ₹4,200</p>
+            <p className="text-xs text-[var(--lp-muted)]">Approved just now</p>
+          </div>
         </div>
+        <div className="invisible flex items-center gap-3 px-4 py-3"><span className="size-9" /><div className="whitespace-nowrap text-sm">Meera paid ₹8,000<br />x</div></div>
       </div>
 
-      <div data-depth className="absolute bottom-[8%] left-[2%] will-change-transform">
-        <div className="lp-float lp-card rounded-[18px] px-4 py-2.5" style={{ animationDelay: "-2s" }}>
-          <p className="lp-mono text-[var(--lp-faint)]">Split equally</p>
-          <p className="mt-0.5 text-sm font-medium">4 people · ₹400 each</p>
+      <div data-depth className="absolute bottom-[10%] left-[-2%] will-change-transform">
+        <div className="lp-bob rounded-[18px] bg-white px-4 py-3 shadow-[inset_0_0_0_1px_var(--lp-line),0_22px_44px_-18px_rgba(20,50,35,0.5)]">
+          <p className="lp-mono text-[var(--lp-accent)]">Split equally</p>
+          <p className="mt-0.5 text-sm font-semibold">4 people · <span className="money">₹400</span> each</p>
         </div>
       </div>
     </div>

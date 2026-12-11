@@ -3,7 +3,7 @@ export const NAV_LINKS = [
   { label: "How it works", href: "#how" },
   { label: "Features", href: "#features" },
   { label: "Who it's for", href: "#for" },
-  { label: "Get in", href: "#invite" },
+  { label: "Questions", href: "#faq" },
 ]
 
 export const HERO = {
@@ -79,3 +79,11 @@ export const CLOSING = {
   titleSerif: "peace.",
   sub: "Already have an invite? Sign in and pick up where your group left off.",
 }
+
+export const FAQ = [
+  { q: "Is Hissa free?", a: "Yes. Hissa is free to use for your groups, with no ads and no limits on expenses." },
+  { q: "How do I join a group?", a: "Hissa is invite only. Someone in the group shares a link or a short code, and you create your account from that invite." },
+  { q: "How does settling up work?", a: "Pay the other person over UPI, then mark it paid in Hissa. They check they received it and approve, and both balances update." },
+  { q: "Can I split unevenly?", a: "Yes. Split equally, by exact amounts, or only among the people who shared the cost. Shares are stored in whole paise so totals always add up." },
+  { q: "Does it work on my phone?", a: "Hissa is built for phones. Add it to your home screen to use it like an app, and it keeps working when your signal drops." },
+]

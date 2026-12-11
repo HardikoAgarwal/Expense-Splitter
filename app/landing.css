@@ -231,3 +231,95 @@ html:has(.lp) {
   }
 }
 
+
+/* ---- Live elements: small loops that make cards feel running, all off for reduced motion ---- */
+.lp-loop {
+  animation: lp-loop 9s var(--lp-ease-soft) infinite both;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes lp-loop {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+  8%, 38% { opacity: 1; transform: none; }
+  46%, 100% { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.98); }
+}
+.lp-ripple {
+  animation: lp-ripple 3.4s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes lp-ripple {
+  0% { transform: scale(0.7); opacity: 0.5; }
+  100% { transform: scale(2.3); opacity: 0; }
+}
+.lp-bob {
+  animation: lp-bob 5s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes lp-bob {
+  50% { transform: translate3d(0, -7px, 0); }
+}
+.lp-swing {
+  animation: lp-swing 6s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes lp-swing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+.lp-grow {
+  transform-origin: bottom;
+  animation: lp-grow 5s var(--lp-ease-soft) infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes lp-grow {
+  0%, 100% { transform: scaleY(0.55); }
+  45%, 70% { transform: scaleY(1); }
+}
+.lp-tangle { animation: lp-tangle 8s ease-in-out infinite; }
+@keyframes lp-tangle {
+  0%, 30% { opacity: 1; }
+  42%, 88% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.lp-clean {
+  stroke-dasharray: 1;
+  animation: lp-clean 8s var(--lp-ease-soft) infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes lp-clean {
+  0%, 32% { stroke-dashoffset: 1; opacity: 1; }
+  58%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.lp-row-hl {
+  animation: lp-row-hl 7s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes lp-row-hl {
+  0%, 100% { background-color: transparent; }
+  12%, 30% { background-color: rgba(31, 107, 74, 0.09); }
+}
+.lp-shimmer {
+  background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: lp-shimmer 4.5s ease-in-out infinite;
+}
+@keyframes lp-shimmer {
+  0% { background-position: 150% 0; }
+  60%, 100% { background-position: -50% 0; }
+}
+.lp-dots {
+  background-image: radial-gradient(rgba(20, 50, 35, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.lp-faq summary { list-style: none; }
+.lp-faq summary::-webkit-details-marker { display: none; }
+.lp-faq details[open] .lp-faq-plus { transform: rotate(45deg); }
+.lp-faq details > div { animation: lp-fade-up 0.5s var(--lp-ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-loop, .lp-ripple, .lp-bob, .lp-swing, .lp-grow, .lp-tangle, .lp-clean, .lp-row-hl, .lp-shimmer {
+    animation: none;
+  }
+  .lp-loop { opacity: 1; }
+  .lp-clean { stroke-dashoffset: 0; }
+}

@@ -5,20 +5,19 @@ import { useEffect, useRef } from "react"
 import { STAGE } from "@/components/landing/content"
 import { Phone } from "@/components/landing/phone"
 import { drive } from "@/lib/scroll/engine"
-import { range, smoothstep } from "@/lib/scroll/math"
+import { clamp, range, smoothstep } from "@/lib/scroll/math"
 
-const SCREENS = ["/landing/add.jpg", "/landing/group.jpg", "/landing/balances.jpg", "/landing/settle.jpg"]
-const SCREEN_ALTS = [
-  "Hissa add-expense sheet with an amount and a category",
-  "A group with the running balance and the expenses list",
-  "The balances tab showing who owes whom",
-  "The settle-up screen with an approval waiting",
+const SCREENS = [
+  { src: "/landing/add.jpg", alt: "Hissa add-expense sheet with an amount and a category", chip: "₹3,600 · Dinner at O Pedro", chipAt: "top-[18%] -left-10" },
+  { src: "/landing/group.jpg", alt: "A group with the running balance and the expenses list", chip: "÷ 2 · ₹1,800 each", chipAt: "top-[30%] -right-8" },
+  { src: "/landing/balances.jpg", alt: "The balances tab showing who owes whom", chip: "Meera owes ₹22,939.50", chipAt: "top-[46%] -left-12" },
+  { src: "/landing/settle.jpg", alt: "The settle-up screen with an approval waiting", chip: "Approved ✓", chipAt: "top-[22%] -right-6" },
 ]
 
 /**
- * The one scroll moment: a pinned stage. Progress 0 → 1 walks four beats; the phone
- * swaps screens, the copy swaps with it, and a line draws down the rail. Only the
- * beat index touches the DOM when it changes; the line and phone tilt follow p directly.
+ * The one scroll moment: a pinned stage. Progress 0 → 1 walks four beats. Each step in the list
+ * brightens and fills its own bar as you reach it, the phone swaps screens by crossfade, and a
+ * floating annotation follows. Nothing here uses React state; every frame writes styles directly.
  */
 export function Story() {
   const section = useRef<HTMLElement>(null)
@@ -27,76 +26,85 @@ export function Story() {
     const el = section.current
     if (!el) return
     const phone = el.querySelector<HTMLElement>("[data-phone]")
-    const line = el.querySelector<SVGLineElement>("[data-line]")
     const counter = el.querySelector<HTMLElement>("[data-counter]")
-    const beats = [...el.querySelectorAll<HTMLElement>("[data-beat]")]
+    const steps = [...el.querySelectorAll<HTMLElement>("[data-step]")]
+    const bars = [...el.querySelectorAll<HTMLElement>("[data-bar]")]
     const shots = [...el.querySelectorAll<HTMLElement>("[data-shot]")]
+    const chips = [...el.querySelectorAll<HTMLElement>("[data-chip]")]
     const count = STAGE.steps.length
     let shown = -1
 
     return drive(el, (p) => {
-      const u = p * count // 0..count, each beat owns one unit
+      const u = p * count
       const index = Math.min(count - 1, Math.floor(u * 0.999))
       if (index !== shown && counter) {
         shown = index
         counter.textContent = `0${index + 1} / 0${count}`
       }
-      // Every beat fades by its distance from its own centre, so neighbours crossfade as you scroll.
       const weight = (i: number) => 1 - smoothstep(range(Math.abs(u - (i + 0.5)), 0.28, 0.75))
-      beats.forEach((b, i) => {
+      steps.forEach((s, i) => {
         const w = weight(i)
-        b.style.opacity = w.toFixed(3)
-        b.style.transform = `translate3d(0, ${((i + 0.5 - u) * -48).toFixed(1)}px, 0)`
-        b.style.pointerEvents = w > 0.5 ? "auto" : "none"
+        s.style.opacity = (0.32 + 0.68 * w).toFixed(3)
+        s.style.transform = `translate3d(${(w * 10).toFixed(1)}px, 0, 0)`
       })
+      bars.forEach((b, i) => (b.style.transform = `scaleX(${clamp(u - i).toFixed(3)})`))
       shots.forEach((sh, i) => {
         const w = weight(i)
         const d = u - (i + 0.5)
         sh.style.opacity = w.toFixed(3)
         sh.style.transform = `translate3d(${(d * 40).toFixed(1)}px, ${(-d * 70).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * w).toFixed(3)}) rotateY(${(d * -14).toFixed(1)}deg)`
       })
-      if (line) line.style.strokeDashoffset = String(1 - range(p, 0.02, 0.98))
-      if (phone) phone.style.transform = `perspective(1400px) rotateY(${(-9 + smoothstep(p) * 18).toFixed(2)}deg) rotateX(3deg)`
+      chips.forEach((c, i) => {
+        const w = smoothstep(range(weight(i), 0.35, 0.9))
+        c.style.opacity = w.toFixed(3)
+        c.style.transform = `translate3d(0, ${((1 - w) * 16).toFixed(1)}px, 0) scale(${(0.94 + 0.06 * w).toFixed(3)})`
+      })
+      if (phone) phone.style.transform = `perspective(1400px) rotateY(${(-8 + smoothstep(p) * 16).toFixed(2)}deg) rotateX(2deg)`
     })
   }, [])
 
   return (
-    <section ref={section} id="how" className="story relative" style={{ height: `${STAGE.steps.length * 95 + 40}svh` }} aria-labelledby="story-title">
-      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden px-5 sm:px-8">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 bg-[radial-gradient(60%_60%_at_75%_50%,rgba(31,107,74,0.14),transparent)]" />
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 pt-20 lg:grid-cols-[1fr_auto] lg:gap-20">
-          <div>
-            <p className="lp-mono lp-eyebrow">{STAGE.eyebrow}</p>
-            <h2 id="story-title" className="lp-display mt-4 max-w-xl text-[clamp(1.9rem,4.6vw,3.6rem)]">
-              Twelve debts in. <span className="lp-serif text-[var(--lp-accent)]">Three</span> payments out.
-            </h2>
-
-            <div className="mt-8 flex gap-5">
-              <svg aria-hidden viewBox="0 0 2 100" preserveAspectRatio="none" className="hidden h-44 w-[2px] shrink-0 sm:block">
-                <line x1="1" y1="0" x2="1" y2="100" stroke="var(--lp-line-strong)" strokeWidth="2" />
-                <line data-line x1="1" y1="0" x2="1" y2="100" pathLength={1} stroke="var(--lp-accent)" strokeWidth="2" strokeDasharray="1" strokeDashoffset="1" />
-              </svg>
-              <div className="relative min-h-[9rem] flex-1 sm:min-h-[10.5rem]">
+    <section ref={section} id="how" className="relative px-3 sm:px-6" style={{ height: `${STAGE.steps.length * 95 + 40}svh` }} aria-labelledby="story-title">
+      <div className="sticky top-0 flex h-[100svh] items-center py-4">
+        <div className="relative mx-auto flex h-[min(86svh,760px)] w-full max-w-6xl items-center overflow-hidden rounded-[2.5rem] px-6 sm:px-12" style={{ background: "radial-gradient(70% 90% at 85% 40%, #cfe8da, transparent 70%), radial-gradient(50% 60% at 0% 100%, #f3e6c6, transparent 70%), linear-gradient(180deg,#eef5ef,#f7f4ee)", boxShadow: "inset 0 0 0 1px var(--lp-line)" }}>
+          <div aria-hidden className="lp-dots absolute inset-0 opacity-50 [mask-image:linear-gradient(90deg,#000,transparent_70%)]" />
+          <div className="relative grid w-full items-center gap-4 lg:grid-cols-[1.05fr_auto] lg:gap-16">
+            <div>
+              <p className="lp-mono lp-eyebrow">{STAGE.eyebrow}</p>
+              <h2 id="story-title" className="lp-display mt-3 max-w-xl text-[clamp(1.8rem,4.2vw,3.3rem)]">
+                Twelve debts in. <span className="lp-serif text-[var(--lp-accent)]">Three</span> payments out.
+              </h2>
+              <ol className="mt-6 space-y-3.5 sm:mt-8 sm:space-y-5">
                 {STAGE.steps.map((step, i) => (
-                  <div key={step.n} data-beat className="absolute inset-x-0 top-0 will-change-transform" style={{ opacity: i === 0 ? 1 : 0 }}>
-                    <p className="lp-mono text-[var(--lp-accent)]">{step.n}</p>
-                    <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{step.title}</h3>
-                    <p className="mt-2 max-w-md text-[0.98rem] leading-relaxed text-[var(--lp-muted)]">{step.body}</p>
-                  </div>
+                  <li key={step.n} data-step className="flex gap-4 will-change-transform" style={{ opacity: i === 0 ? 1 : 0.32 }}>
+                    <span className="lp-mono mt-1 w-6 shrink-0 text-[var(--lp-accent)]">{step.n}</span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-[1.02rem] font-semibold tracking-tight sm:text-xl">{step.title}</h3>
+                      <p className="mt-1 hidden max-w-md text-sm leading-relaxed text-[var(--lp-muted)] sm:block">{step.body}</p>
+                      <span className="mt-2.5 block h-[3px] max-w-md overflow-hidden rounded-full bg-[var(--lp-line-strong)] sm:mt-3">
+                        <span data-bar className="block h-full origin-left rounded-full bg-[var(--lp-accent)]" style={{ transform: "scaleX(0)" }} />
+                      </span>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
+              <p data-counter className="lp-mono mt-5 text-[var(--lp-faint)]">01 / 04</p>
             </div>
-            <p data-counter className="lp-mono mt-4 text-[var(--lp-faint)]">01 / 04</p>
-          </div>
 
-          <div className="mx-auto w-[min(42vw,230px)] sm:w-[min(50vw,280px)] lg:w-[320px]">
-            <div data-phone className="relative will-change-transform">
-              <Phone src={SCREENS[0]} alt="" className="w-full opacity-0" />
-              <div className="absolute inset-0">
-                {SCREENS.map((src, i) => (
-                  <div key={src} data-shot className="absolute inset-0 will-change-transform" style={{ opacity: i === 0 ? 1 : 0 }}>
-                    <Phone src={src} alt={SCREEN_ALTS[i]} className="h-full w-full" />
-                  </div>
+            <div className="relative mx-auto w-[34vw] max-w-[150px] sm:w-[min(40vw,250px)] sm:max-w-none lg:w-[300px]">
+              <div data-phone className="relative will-change-transform">
+                <Phone src={SCREENS[0].src} alt="" className="w-full opacity-0" />
+                <div className="absolute inset-0">
+                  {SCREENS.map((s, i) => (
+                    <div key={s.src} data-shot className="absolute inset-0 will-change-transform" style={{ opacity: i === 0 ? 1 : 0 }}>
+                      <Phone src={s.src} alt={s.alt} className="h-full w-full" />
+                    </div>
+                  ))}
+                </div>
+                {SCREENS.map((s) => (
+                  <span key={s.chip} data-chip className={`lp-mono absolute z-10 hidden rounded-full sm:block bg-white px-3.5 py-2 text-[0.62rem] whitespace-nowrap text-[var(--lp-text)] shadow-[inset_0_0_0_1px_var(--lp-line),0_16px_34px_-12px_rgba(20,50,35,0.45)] ${s.chipAt}`} style={{ opacity: 0 }}>
+                    {s.chip}
+                  </span>
                 ))}
               </div>
             </div>

@@ -37,10 +37,10 @@ export const STAGE = {
   title: "Twelve debts in. Three payments out.",
   titleSerif: "Three",
   steps: [
-    { n: "01", note: "Amount, category, who paid", title: "Everyone adds what they spend", body: "Rent, groceries, the Wi-Fi, a round of dinner. Log it in seconds and choose who shares it." },
-    { n: "02", note: "Equal, exact or just the people involved", title: "Every cost splits itself", body: "Equal, exact amounts or only the people involved. Each share is tracked to the paisa." },
-    { n: "03", note: "Positive means you are owed", title: "Balances net out", body: "Hissa adds up what each person paid against what they owe. Positive means you are owed." },
-    { n: "04", note: "One approval closes it out", title: "The fewest payments settle it", body: "Instead of everyone paying everyone, a handful of transfers clears the whole group." },
+    { n: "01", note: "Amount, category, payer", title: "Everyone adds what they spend", body: "Rent, groceries, the Wi-Fi, a round of dinner. Log it in seconds and choose who shares it." },
+    { n: "02", note: "Equal, exact or custom", title: "Every cost splits itself", body: "Equal, exact amounts or only the people involved. Each share is tracked to the paisa." },
+    { n: "03", note: "Positive means you're owed", title: "Balances net out", body: "Hissa adds up what each person paid against what they owe. Positive means you're owed." },
+    { n: "04", note: "One approval settles it", title: "The fewest payments settle it", body: "Instead of everyone paying everyone, a handful of transfers clears the whole group." },
   ],
 }
 

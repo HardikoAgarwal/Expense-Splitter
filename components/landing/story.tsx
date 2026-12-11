@@ -70,7 +70,7 @@ export function Story() {
   }
 
   return (
-    <section ref={section} id="how" className="relative px-5 sm:px-8" style={{ height: `${STAGE.steps.length * 60 + 40}svh` }} aria-labelledby="story-title">
+    <section ref={section} id="how" className="relative px-5 sm:px-8" style={{ height: `${STAGE.steps.length * 38 + 30}svh` }} aria-labelledby="story-title">
       <div className="sticky top-0 h-[100svh]">
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 pt-16 pb-5 sm:gap-6">
           <div className="text-center">
@@ -80,8 +80,10 @@ export function Story() {
             </h2>
           </div>
 
-          <div className="mx-auto grid w-full max-w-[1240px] flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_620px_minmax(0,1fr)] lg:gap-8">
-            <div className="relative order-2 h-[9.5rem] lg:order-1 lg:h-72">
+          <div className="relative mx-auto grid w-full max-w-[1240px] flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_620px_minmax(0,1fr)] lg:gap-8">
+            <div aria-hidden className="pointer-events-none absolute inset-y-[-1.5rem] left-0 z-20 hidden w-[calc(50%-150px)] lg:block" style={{ background: "linear-gradient(to right, rgba(247,244,238,0.9), rgba(247,244,238,0.62) 72%, rgba(247,244,238,0.15))", backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", maskImage: "linear-gradient(to right, #000 70%, transparent)", WebkitMaskImage: "linear-gradient(to right, #000 70%, transparent)" }} />
+            <div aria-hidden className="pointer-events-none absolute inset-y-[-1.5rem] right-0 z-20 hidden w-[calc(50%-150px)] lg:block" style={{ background: "linear-gradient(to left, rgba(247,244,238,0.9), rgba(247,244,238,0.62) 72%, rgba(247,244,238,0.15))", backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", maskImage: "linear-gradient(to left, #000 70%, transparent)", WebkitMaskImage: "linear-gradient(to left, #000 70%, transparent)" }} />
+            <div className="relative z-30 order-2 h-[9.5rem] lg:order-1 lg:h-72">
               {STAGE.steps.map((step, i) => (
                 <div key={step.n} data-copy className={`absolute inset-0 flex flex-col justify-center text-center lg:items-end lg:pr-4 lg:text-right ${SLIDE}`} style={{ opacity: i === 0 ? 1 : 0 }}>
                   <span className="lp-serif text-[3.2rem] leading-none text-[var(--lp-accent)] lg:text-[5.5rem]">{step.n}</span>
@@ -99,7 +101,7 @@ export function Story() {
               ))}
             </div>
 
-            <div className="relative order-3 hidden h-24 lg:block">
+            <div className="relative z-30 order-3 hidden h-24 lg:block">
               {STAGE.steps.map((step) => (
                 <div key={step.n} data-note className={`absolute inset-0 flex items-center pl-4 ${SLIDE}`} style={{ opacity: 0 }}>
                   <span className="flex items-center gap-3 rounded-full bg-[var(--lp-accent)] px-6 py-4 text-[0.95rem] font-semibold whitespace-nowrap text-white shadow-[0_20px_44px_-16px_rgba(31,107,74,0.7)]">

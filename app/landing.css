@@ -323,3 +323,12 @@ html:has(.lp) {
   .lp-loop { opacity: 1; }
   .lp-clean { stroke-dashoffset: 0; }
 }
+
+.lp-progress { animation: lp-progress 5.2s linear forwards; }
+@keyframes lp-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes lp-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(30px, -24px, 0) scale(1.08); }
+}
+.lp-spot { animation: lp-drift 16s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+@media (prefers-reduced-motion: reduce) { .lp-progress, .lp-spot { animation: none; } .lp-progress { transform: none; } }

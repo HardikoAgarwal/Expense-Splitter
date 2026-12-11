@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, type ReactNode } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowUpRightIcon, CarIcon, HomeIcon, PlaneIcon, PlusIcon, ShoppingCartIcon, UtensilsIcon, ZapIcon } from "lucide-react"
 
@@ -39,23 +39,6 @@ export function Ticker() {
 }
 
 /* ---- Use cases: small interface sketches, each with something moving ---- */
-
-function SceneCard({ tag, title, body, tint, index, children }: { tag: string; title: string; body: string; tint: string; index: number; children: ReactNode }) {
-  return (
-    <article data-reveal style={{ ["--i" as string]: index % 2 }} className="group lp-card flex flex-col transition-[box-shadow] duration-500 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_0_0_1px_rgba(31,107,74,0.3),0_30px_70px_-30px_rgba(20,50,35,0.4)]">
-      <div className="relative h-[240px] overflow-hidden">
-        <div aria-hidden className="absolute inset-0" style={{ background: tint }} />
-        <div aria-hidden className="lp-dots absolute inset-0 opacity-50 [mask-image:linear-gradient(180deg,#000,transparent_85%)]" />
-        <span className="lp-mono absolute top-5 left-6 rounded-full bg-white/80 px-3 py-1.5 text-[var(--lp-accent)] shadow-[inset_0_0_0_1px_rgba(31,107,74,0.25)] backdrop-blur">{tag}</span>
-        {children}
-      </div>
-      <div className="p-7 pt-5">
-        <h3 className="text-[1.45rem] leading-tight font-semibold tracking-tight">{title}</h3>
-        <p className="mt-2.5 max-w-md text-[0.96rem] leading-relaxed text-[var(--lp-muted)]">{body}</p>
-      </div>
-    </article>
-  )
-}
 
 function FlatSketch() {
   const rows = [["Rent", "1st", "₹24,000"], ["Wi-Fi", "5th", "₹1,600"], ["Groceries", "Weekly", "₹9,200"]]
@@ -114,14 +97,25 @@ function DinnerSketch() {
   )
 }
 
+const SCENE_TINTS = [
+  "radial-gradient(80% 70% at 80% 0%, #cfeadb, transparent 70%), radial-gradient(50% 50% at 0% 100%, #f3e6c6, transparent 70%), linear-gradient(180deg,#eef7f1,#f8fbf9)",
+  "radial-gradient(80% 70% at 20% 0%, #f3e3bd, transparent 70%), radial-gradient(50% 50% at 100% 100%, #cfeadb, transparent 70%), linear-gradient(180deg,#faf3e2,#fdfaf2)",
+  "radial-gradient(80% 70% at 50% 0%, #e7d3ea, transparent 70%), radial-gradient(50% 50% at 0% 100%, #cfe0ea, transparent 70%), linear-gradient(180deg,#f4eaf6,#fbf8fc)",
+  "radial-gradient(80% 70% at 80% 0%, #f2d9cc, transparent 70%), radial-gradient(50% 50% at 0% 100%, #f3e3bd, transparent 70%), linear-gradient(180deg,#fbeee7,#fdf8f5)",
+]
+
+/** An editorial list on the left, one large stage on the right. It advances by itself and stops when you pick a row. */
 export function UseCases() {
+  const [active, setActive] = useState(0)
+  const [auto, setAuto] = useState(true)
   const sketches = [<FlatSketch key="f" />, <TripSketch key="t" />, <CoupleSketch key="c" />, <DinnerSketch key="d" />]
-  const tints = [
-    "radial-gradient(90% 80% at 80% 0%, #cfeadb, transparent 70%), linear-gradient(180deg,#eef7f1,#f8fbf9)",
-    "radial-gradient(90% 80% at 20% 0%, #f3e3bd, transparent 70%), linear-gradient(180deg,#faf3e2,#fdfaf2)",
-    "radial-gradient(90% 80% at 50% 0%, #e7d3ea, transparent 70%), linear-gradient(180deg,#f4eaf6,#fbf8fc)",
-    "radial-gradient(90% 80% at 80% 0%, #f2d9cc, transparent 70%), linear-gradient(180deg,#fbeee7,#fdf8f5)",
-  ]
+
+  useEffect(() => {
+    if (!auto || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const id = window.setInterval(() => setActive((v) => (v + 1) % FOR.scenes.length), 5200)
+    return () => window.clearInterval(id)
+  }, [auto])
+
   return (
     <section id="for" className="px-5 py-28 sm:px-8 sm:py-36" aria-labelledby="for-title">
       <div className="mx-auto max-w-6xl">
@@ -131,12 +125,59 @@ export function UseCases() {
             Made for how people actually <span className="lp-serif text-[var(--lp-accent)]">share.</span>
           </h2>
         </div>
-        <div className="mt-14 grid gap-4 sm:grid-cols-2">
-          {FOR.scenes.map((scene, i) => (
-            <SceneCard key={scene.tag} index={i} tag={scene.tag} title={scene.title} body={scene.body} tint={tints[i]}>
-              {sketches[i]}
-            </SceneCard>
-          ))}
+
+        <div data-reveal className="mt-14 grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div className="relative order-2 h-[340px] overflow-hidden rounded-[2.2rem] shadow-[inset_0_0_0_1px_var(--lp-line),0_40px_80px_-40px_rgba(20,50,35,0.45)] sm:h-[460px] lg:order-2">
+            {SCENE_TINTS.map((tint, i) => (
+              <div key={i} aria-hidden className="absolute inset-0 transition-opacity duration-700" style={{ background: tint, opacity: active === i ? 1 : 0 }} />
+            ))}
+            <div aria-hidden className="lp-dots absolute inset-0 opacity-50 [mask-image:radial-gradient(70%_70%_at_50%_40%,#000,transparent)]" />
+            {sketches.map((sketch, i) => (
+              <div
+                key={i}
+                aria-hidden={active !== i}
+                className="absolute inset-x-0 top-1/2 h-[240px] -translate-y-1/2 scale-[1.2] transition-opacity duration-700 sm:scale-[1.3]"
+                style={{ opacity: active === i ? 1 : 0, pointerEvents: active === i ? "auto" : "none" }}
+              >
+                {active === i ? sketch : null}
+              </div>
+            ))}
+          </div>
+
+          <ul className="order-1 divide-y divide-[var(--lp-line-strong)] border-y border-[var(--lp-line-strong)] lg:order-1">
+            {FOR.scenes.map((scene, i) => {
+              const on = active === i
+              return (
+                <li key={scene.tag}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => {
+                      setActive(i)
+                      setAuto(false)
+                    }}
+                    className="group/row relative block w-full py-6 text-left"
+                  >
+                    <span className="flex items-baseline gap-5">
+                      <span className={`lp-serif w-9 text-2xl transition-colors duration-500 ${on ? "text-[var(--lp-accent)]" : "text-[var(--lp-faint)]"}`}>0{i + 1}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className={`lp-mono block transition-colors duration-500 ${on ? "text-[var(--lp-accent)]" : "text-[var(--lp-faint)]"}`}>{scene.tag}</span>
+                        <span className={`mt-1.5 block text-[clamp(1.25rem,2.4vw,1.9rem)] leading-tight font-semibold tracking-tight transition-colors duration-500 ${on ? "text-[var(--lp-text)]" : "text-[var(--lp-muted)] group-hover/row:text-[var(--lp-text)]"}`}>{scene.title}</span>
+                        <span className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                          <span className="overflow-hidden">
+                            <span className="mt-3 block max-w-md text-[0.96rem] leading-relaxed text-[var(--lp-muted)]">{scene.body}</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                    <span aria-hidden className="absolute inset-x-0 bottom-[-1px] h-[2px] overflow-hidden">
+                      {on && auto ? <span key={active} className="lp-progress block h-full origin-left bg-[var(--lp-accent)]" /> : on ? <span className="block h-full bg-[var(--lp-accent)]" /> : null}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </div>
     </section>
@@ -242,50 +283,56 @@ export function Faq() {
 
 export function Closing() {
   return (
-    <section className="px-3 pb-10 sm:px-6" aria-labelledby="closing-title">
-      <div data-reveal className="gradient-hero relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[2.5rem] px-7 pt-16 sm:px-14 md:grid-cols-[1.2fr_0.8fr] md:pt-0">
+    <section className="px-3 pt-6 pb-4 sm:px-6" aria-labelledby="closing-title">
+      <div className="gradient-hero relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem]">
         <div aria-hidden className="lp-grid absolute inset-0 opacity-70" />
-        <div aria-hidden className="absolute -top-24 -left-20 size-80 rounded-full bg-white/10 blur-3xl" />
-        <div className="relative pb-4 md:py-24">
-          <h2 id="closing-title" className="lp-display max-w-xl text-[clamp(2.3rem,5.6vw,4.6rem)] text-white">
-            Keep the <span className="lp-serif">peace.</span> Split the rest.
-          </h2>
-          <p className="mt-5 max-w-md text-white/75">{CLOSING.sub}</p>
-          <Link href="/login" className="lp-pill mt-9 h-14 bg-white px-9 text-[15px] text-[#0a3624] hover:bg-[#eafff3]">
-            Sign in
-            <ArrowUpRightIcon className="size-4" aria-hidden />
-          </Link>
+        <div aria-hidden className="absolute -top-24 -left-20 size-96 rounded-full bg-[#7be0ae]/25 blur-3xl" />
+        <div aria-hidden className="absolute -right-24 bottom-10 size-96 rounded-full bg-[#f3e3bd]/20 blur-3xl" />
+
+        <div className="relative grid items-center gap-8 overflow-hidden px-7 pt-16 sm:px-14 md:grid-cols-[1.2fr_0.8fr] md:pt-0">
+          <div className="pb-2 md:py-24">
+            <h2 id="closing-title" className="lp-display max-w-xl text-[clamp(2.3rem,5.6vw,4.6rem)] text-white">
+              Keep the <span className="lp-serif">peace.</span> Split the rest.
+            </h2>
+            <p className="mt-5 max-w-md text-white/75">{CLOSING.sub}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="/login" className="lp-pill h-14 bg-white px-9 text-[15px] text-[#0a3624] hover:bg-[#eafff3]">
+                Sign in
+                <ArrowUpRightIcon className="size-4" aria-hidden />
+              </Link>
+              <span className="lp-mono rounded-full px-4 py-3 text-white/70 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.22)]">Invite only</span>
+            </div>
+          </div>
+          <div className="relative mx-auto -mb-28 h-[min(70vw,380px)] md:mt-16 md:mb-0 md:h-[430px] md:translate-y-16" style={{ aspectRatio: "390 / 925" }}>
+            <Phone src="/landing/balances.jpg" alt="The balances screen in Hissa" className="h-full w-full" />
+          </div>
         </div>
-        <div className="relative mx-auto -mb-24 w-[min(62%,250px)] md:mt-20 md:mb-0 md:w-[min(100%,270px)] md:translate-y-10">
-          <Phone src="/landing/balances.jpg" alt="The balances screen in Hissa" className="w-full" />
+
+        <div className="relative border-t border-white/12 px-7 pt-12 sm:px-14">
+          <div className="flex flex-col justify-between gap-10 sm:flex-row">
+            <div className="max-w-xs">
+              <div className="flex items-center gap-2.5 text-white">
+                <Mark className="size-9" />
+                <span className="text-xl font-semibold tracking-tight">Hissa</span>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-white/65">Split rent, groceries and everything in between. Private groups, paise-exact, settled over UPI.</p>
+            </div>
+            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-16 gap-y-3 text-sm text-white/70">
+              <span className="lp-mono col-span-2 text-white/40">Explore</span>
+              <a href="#how" className="hover:text-white">How it works</a>
+              <a href="#features" className="hover:text-white">Features</a>
+              <a href="#for" className="hover:text-white">Who it&apos;s for</a>
+              <a href="#faq" className="hover:text-white">Questions</a>
+              <Link href="/login" className="hover:text-white">Sign in</Link>
+            </nav>
+          </div>
+          <p className="lp-mono mt-10 flex items-center justify-between text-white/45">
+            <span>© {new Date().getFullYear()} Hissa</span>
+            <span>Made for shared homes</span>
+          </p>
+          <p aria-hidden className="lp-serif pointer-events-none -mb-[0.2em] select-none text-center text-[clamp(7rem,30vw,25rem)] leading-[0.85] text-white/[0.09]">Hissa</p>
         </div>
       </div>
     </section>
-  )
-}
-
-export function Footer() {
-  return (
-    <footer className="px-5 pt-14 pb-12 sm:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col justify-between gap-10 sm:flex-row">
-          <div className="max-w-xs">
-            <div className="flex items-center gap-2.5">
-              <Mark className="size-8" />
-              <span className="text-lg font-semibold tracking-tight">Hissa</span>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--lp-muted)]">Split rent, groceries and everything in between. Private groups, paise-exact, settled over UPI.</p>
-          </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm text-[var(--lp-muted)]">
-            <a href="#how" className="hover:text-[var(--lp-text)]">How it works</a>
-            <a href="#features" className="hover:text-[var(--lp-text)]">Features</a>
-            <a href="#for" className="hover:text-[var(--lp-text)]">Who it&apos;s for</a>
-            <a href="#faq" className="hover:text-[var(--lp-text)]">Questions</a>
-            <Link href="/login" className="hover:text-[var(--lp-text)]">Sign in</Link>
-          </nav>
-        </div>
-        <p className="lp-mono mt-12 border-t border-[var(--lp-line)] pt-6 text-[var(--lp-faint)]">© {new Date().getFullYear()} Hissa</p>
-      </div>
-    </footer>
   )
 }

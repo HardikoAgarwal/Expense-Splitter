@@ -58,11 +58,12 @@ export function Hero() {
   return (
     <section ref={root} className="relative isolate min-h-[100svh] overflow-hidden px-5 pt-28 pb-16 sm:px-8 lg:pt-32" aria-labelledby="hero-title">
       <div className="lp-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 right-[-10%] -z-10 size-[620px] rounded-full opacity-70 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, rgba(31,107,74,0.35), transparent)" }}
-      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <span className="lp-spot absolute -top-32 -right-24 size-[640px] rounded-full opacity-80 blur-[90px]" style={{ background: "radial-gradient(closest-side, rgba(31,107,74,0.5), transparent)" }} />
+        <span className="lp-spot absolute top-[38%] -left-40 size-[520px] rounded-full opacity-90 blur-[90px]" style={{ ["--delay" as string]: "-5s", background: "radial-gradient(closest-side, rgba(243,214,150,0.75), transparent)" }} />
+        <span className="lp-spot absolute -bottom-40 left-[30%] size-[560px] rounded-full opacity-80 blur-[100px]" style={{ ["--delay" as string]: "-9s", background: "radial-gradient(closest-side, rgba(242,190,170,0.6), transparent)" }} />
+        <span className="lp-spot absolute top-[8%] left-[34%] size-[360px] rounded-full opacity-70 blur-[80px]" style={{ ["--delay" as string]: "-3s", background: "radial-gradient(closest-side, rgba(150,200,225,0.55), transparent)" }} />
+      </div>
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:min-h-[calc(100svh-11rem)] lg:grid-cols-[1.15fr_0.85fr]">
         <div data-hero-copy className="will-change-transform">

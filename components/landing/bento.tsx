@@ -86,32 +86,6 @@ function SplitCard() {
   )
 }
 
-function SimplifyCard() {
-  const nodes: [number, number][] = [[70, 70], [330, 55], [60, 215], [345, 225]]
-  const tangle = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]]
-  const clean = [[0, 3], [2, 1]]
-  return (
-    <>
-      <svg viewBox="0 0 400 290" className="absolute inset-x-0 top-4 h-[88%] w-full" aria-hidden>
-        {tangle.map(([a, b], i) => (
-          <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke="rgba(20,50,35,0.22)" strokeWidth="2" className="lp-tangle" />
-        ))}
-        {clean.map(([a, b], i) => (
-          <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} pathLength={1} stroke="var(--lp-accent)" strokeWidth="4" strokeLinecap="round" className="lp-clean" style={{ ["--delay" as string]: `${i * 0.35}s` }} />
-        ))}
-        {nodes.map(([x, y], i) => (
-          <g key={i}>
-            <circle cx={x} cy={y} r="26" fill="#fff" stroke="rgba(20,50,35,0.18)" strokeWidth="2" />
-            <text x={x} y={y + 5} textAnchor="middle" fontSize="15" fontWeight="700" fill="#14201a">{["A", "M", "K", "T"][i]}</text>
-          </g>
-        ))}
-      </svg>
-      <Chip className="top-5 right-5" tone="green">12 payments → 2</Chip>
-      <Chip className="bottom-6 left-6" live delay={2}><CheckIcon className="size-3.5 text-[var(--lp-accent)]" /> Fewest possible</Chip>
-    </>
-  )
-}
-
 function SettleCard() {
   return (
     <>
@@ -224,28 +198,25 @@ export function Bento() {
         </div>
 
         <div className="mt-14 grid gap-4 md:grid-cols-6">
-          <Card index={0} className="md:col-span-3" tint="radial-gradient(90% 80% at 85% 10%, #cfeadb, transparent 70%), linear-gradient(180deg,#eef7f1,#f8fbf9)" title="Split it any way" body="Equal, exact amounts, or only the people who were there. Every share tracked to the paisa.">
+          <Card index={0} className="md:col-span-2" tint="radial-gradient(90% 80% at 85% 10%, #cfeadb, transparent 70%), linear-gradient(180deg,#eef7f1,#f8fbf9)" title="Split it any way" body="Equal, exact amounts, or only the people who were there. Every share tracked to the paisa.">
             <SplitCard />
-          </Card>
-          <Card index={1} className="md:col-span-3" tint="radial-gradient(90% 80% at 15% 10%, #f3e3bd, transparent 70%), linear-gradient(180deg,#faf3e2,#fdfaf2)" title="The fewest payments" body="Hissa nets everyone out, so a handful of transfers clears the whole group instead of everyone paying everyone.">
-            <SimplifyCard />
           </Card>
           <Card index={2} className="md:col-span-2" tint="radial-gradient(90% 80% at 50% 0%, #d4e6ee, transparent 70%), linear-gradient(180deg,#eaf3f7,#f8fbfc)" title="Settle up, with a nod" body="Pay over UPI, mark it paid, and the other person approves once it lands.">
             <SettleCard />
           </Card>
-          <Card index={3} className="md:col-span-4" tint="radial-gradient(80% 90% at 80% 0%, #dcebd0, transparent 70%), radial-gradient(60% 70% at 10% 30%, #f3e6c6, transparent 70%), linear-gradient(180deg,#f2f7ec,#fafcf7)" title="A monthly summary that explains itself" body="Where the month went, by category, with your share and what you paid on top.">
-            <SummaryCard />
-          </Card>
           <Card index={4} className="md:col-span-2" tint="radial-gradient(90% 80% at 50% 0%, #e7d3ea, transparent 70%), linear-gradient(180deg,#f4eaf6,#fbf8fc)" title="Private by design" body="Invite only. Nobody joins your group without a link from you.">
             <PrivateCard />
           </Card>
-          <Card index={5} className="md:col-span-2" tint="radial-gradient(90% 80% at 50% 10%, #cfe6e2, transparent 70%), linear-gradient(180deg,#ebf6f4,#f9fcfb)" title="Lives on your home screen" body="Install it like an app. It opens fast and keeps working when the signal drops.">
-            <OfflineCard />
+          <Card index={3} className="md:col-span-4" tint="radial-gradient(80% 90% at 80% 0%, #dcebd0, transparent 70%), radial-gradient(60% 70% at 10% 30%, #f3e6c6, transparent 70%), linear-gradient(180deg,#f2f7ec,#fafcf7)" title="A monthly summary that explains itself" body="Where the month went, by category, with your share and what you paid on top.">
+            <SummaryCard />
           </Card>
           <Card index={6} className="md:col-span-2" tint="radial-gradient(90% 80% at 50% 0%, #f2d9cc, transparent 70%), linear-gradient(180deg,#fbeee7,#fdf8f5)" title="Everyone sees what changed" body="Live activity for expenses, payments and questions, so nothing happens silently.">
             <ActivityCard />
           </Card>
-          <Card index={7} className="md:col-span-2" tint="radial-gradient(90% 80% at 50% 0%, #d9ecd2, transparent 70%), linear-gradient(180deg,#eff7ec,#fafcf9)" title="Paise-exact, always" body="Money is stored as whole paise, so uneven splits never leave a stray rupee.">
+          <Card index={5} className="md:col-span-3" tint="radial-gradient(90% 80% at 50% 10%, #cfe6e2, transparent 70%), linear-gradient(180deg,#ebf6f4,#f9fcfb)" title="Lives on your home screen" body="Install it like an app. It opens fast and keeps working when the signal drops.">
+            <OfflineCard />
+          </Card>
+          <Card index={7} className="md:col-span-3" tint="radial-gradient(90% 80% at 50% 0%, #d9ecd2, transparent 70%), linear-gradient(180deg,#eff7ec,#fafcf9)" title="Paise-exact, always" body="Money is stored as whole paise, so uneven splits never leave a stray rupee.">
             <ExactCard />
           </Card>
         </div>

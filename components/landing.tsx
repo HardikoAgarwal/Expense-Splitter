@@ -4,7 +4,7 @@ import { Bento } from "@/components/landing/bento"
 import { LandingEffects } from "@/components/landing/effects"
 import { Hero } from "@/components/landing/hero"
 import { LandingNav } from "@/components/landing/nav"
-import { Closing, Faq, Footer, Journey, Ticker, UseCases } from "@/components/landing/sections"
+import { Closing, Faq, Journey, Ticker, UseCases } from "@/components/landing/sections"
 import { Showcase } from "@/components/landing/showcase"
 import { Story } from "@/components/landing/story"
 import { FAQ } from "@/components/landing/content"
@@ -65,7 +65,6 @@ export function Landing() {
         <Faq />
         <Closing />
       </main>
-      <Footer />
     </div>
   )
 }

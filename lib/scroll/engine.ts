@@ -73,7 +73,7 @@ export function scrollToTarget(selector: string) {
   else target.scrollIntoView()
 }
 
-/** Current scroll position, from Lenis when it runs. */
+/** Current scroll position. Lenis moves the real scroll, so the native value is always current. */
 export function scrollY() {
-  return lenis ? lenis.scroll : window.scrollY
+  return window.scrollY
 }

@@ -12,7 +12,7 @@ export function Ticker() {
         {items.map((text, i) => (
           <span key={i} className="flex shrink-0 items-center gap-10 pr-10 text-lg text-[var(--lp-muted)]">
             {text}
-            <span className="size-1.5 rounded-full bg-[var(--lp-accent)]/70" />
+            <span className="size-1.5 rounded-full bg-[var(--lp-accent)]/60" />
           </span>
         ))}
       </div>
@@ -36,17 +36,17 @@ export function UseCases() {
               key={scene.tag}
               data-reveal
               style={{ ["--i" as string]: i % 2 }}
-              className="group lp-card flex min-h-[260px] flex-col justify-between p-7 transition-[box-shadow] duration-500 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_0_0_1px_rgba(116,214,166,0.28)]"
+              className="group lp-card flex min-h-[260px] flex-col justify-between p-7 transition-[box-shadow] duration-500 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_0_0_1px_rgba(31,107,74,0.3)]"
             >
               <div className="flex items-start justify-between">
-                <span className="lp-mono rounded-full px-3 py-1.5 text-[var(--lp-accent)] shadow-[inset_0_0_0_1px_rgba(116,214,166,0.3)]">{scene.tag}</span>
+                <span className="lp-mono rounded-full px-3 py-1.5 text-[var(--lp-accent)] shadow-[inset_0_0_0_1px_rgba(31,107,74,0.3)]">{scene.tag}</span>
                 <span className="lp-mono text-[var(--lp-faint)]">0{i + 1}</span>
               </div>
               <div>
                 <h3 className="text-2xl leading-tight font-semibold tracking-tight sm:text-[1.7rem]">{scene.title}</h3>
                 <p className="mt-3 max-w-md text-[0.98rem] leading-relaxed text-[var(--lp-muted)]">{scene.body}</p>
               </div>
-              <span aria-hidden className="absolute -right-24 -bottom-24 size-60 rounded-full bg-[var(--lp-accent-deep)] opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-40" />
+              <span aria-hidden className="absolute -right-24 -bottom-24 size-60 rounded-full bg-[var(--lp-accent-deep)] opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-50" />
             </article>
           ))}
         </div>

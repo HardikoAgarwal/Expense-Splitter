@@ -60,8 +60,8 @@ export function Hero() {
       <div className="lp-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 right-[-10%] -z-10 size-[620px] rounded-full opacity-60 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, rgba(31,107,74,0.75), transparent)" }}
+        className="pointer-events-none absolute -top-40 right-[-10%] -z-10 size-[620px] rounded-full opacity-70 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, rgba(31,107,74,0.35), transparent)" }}
       />
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:min-h-[calc(100svh-11rem)] lg:grid-cols-[1.15fr_0.85fr]">
@@ -138,7 +138,7 @@ function HeroVisual() {
 
       <div data-depth className="absolute top-[44%] right-[-3%] will-change-transform sm:right-[2%]">
         <div className="lp-float lp-card flex items-center gap-3 rounded-[20px] px-4 py-3" style={{ animationDelay: "-1s" }}>
-          <span className="flex size-9 items-center justify-center rounded-full bg-[var(--lp-accent)] text-[#04110a]">
+          <span className="flex size-9 items-center justify-center rounded-full bg-[var(--lp-accent)] text-white">
             <CheckIcon className="size-5" />
           </span>
           <div>

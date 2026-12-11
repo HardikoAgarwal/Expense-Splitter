@@ -28,7 +28,7 @@ export function LandingNav() {
     >
       <nav
         aria-label="Main"
-        className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full px-3 pl-4 transition-[background-color,box-shadow,backdrop-filter] duration-500 group-data-[scrolled=true]/nav:bg-[rgba(6,16,11,0.72)] group-data-[scrolled=true]/nav:shadow-[inset_0_0_0_1px_var(--lp-line),0_20px_60px_-20px_rgba(0,0,0,0.7)] group-data-[scrolled=true]/nav:backdrop-blur-xl"
+        className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full px-3 pl-4 transition-[background-color,box-shadow,backdrop-filter] duration-500 group-data-[scrolled=true]/nav:bg-[rgba(247,244,238,0.78)] group-data-[scrolled=true]/nav:shadow-[inset_0_0_0_1px_var(--lp-line),0_20px_60px_-20px_rgba(20,50,35,0.25)] group-data-[scrolled=true]/nav:backdrop-blur-xl"
       >
         <Link href="/" className="flex items-center gap-2.5" aria-label="Hissa home">
           <Mark className="size-8" />

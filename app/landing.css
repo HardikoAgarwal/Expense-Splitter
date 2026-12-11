@@ -1,16 +1,16 @@
 /* Landing page. Scoped to .lp so the signed-in app keeps its own theme. */
 .lp {
-  --lp-bg: #06100b;
-  --lp-bg-2: #091611;
-  --lp-surface: #0d1b15;
-  --lp-surface-2: #11231b;
-  --lp-line: rgba(214, 240, 226, 0.09);
-  --lp-line-strong: rgba(214, 240, 226, 0.16);
-  --lp-text: #ecf4ef;
-  --lp-muted: #8ea599;
-  --lp-faint: #5d7468;
-  --lp-accent: #74d6a6;
-  --lp-accent-deep: #1f6b4a;
+  --lp-bg: #f7f4ee;
+  --lp-bg-2: #efeae0;
+  --lp-surface: #ffffff;
+  --lp-surface-2: #fcfaf6;
+  --lp-line: rgba(20, 40, 30, 0.09);
+  --lp-line-strong: rgba(20, 40, 30, 0.17);
+  --lp-text: #14201a;
+  --lp-muted: #55665c;
+  --lp-faint: #859489;
+  --lp-accent: #1f6b4a;
+  --lp-accent-deep: #b4d9c4;
   --lp-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --lp-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --lp-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -20,17 +20,17 @@
   letter-spacing: -0.01em;
   overflow-x: clip;
   position: relative;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html:has(.lp) {
-  background: #06100b;
+  background: #f7f4ee;
   overflow-x: clip;
 }
 
 .lp ::selection {
   background: var(--lp-accent);
-  color: #04110a;
+  color: #fff;
 }
 
 .lp a {
@@ -84,7 +84,8 @@ html:has(.lp) {
   border-radius: 28px;
   background: linear-gradient(180deg, var(--lp-surface-2), var(--lp-surface));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 50px -32px rgba(20, 50, 35, 0.28),
     0 0 0 1px var(--lp-line);
   overflow: hidden;
 }
@@ -107,11 +108,11 @@ html:has(.lp) {
 
 .lp-pill-solid {
   background: var(--lp-text);
-  color: #06100b;
+  color: #fff;
 }
 .lp-pill-solid:hover {
-  background: #fff;
-  box-shadow: 0 10px 40px -10px rgba(116, 214, 166, 0.55);
+  background: #0c2a1d;
+  box-shadow: 0 10px 40px -10px rgba(31, 107, 74, 0.55);
 }
 
 .lp-pill-ghost {
@@ -119,7 +120,7 @@ html:has(.lp) {
   box-shadow: inset 0 0 0 1px var(--lp-line-strong);
 }
 .lp-pill-ghost:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(20, 50, 35, 0.05);
 }
 
 /* Reveals: hidden only once script has marked the page, so nothing is lost without JavaScript. */
@@ -183,7 +184,7 @@ html:has(.lp) {
 
 /* A faint dotted grid that fades out toward the edges. */
 .lp-grid {
-  background-image: radial-gradient(rgba(214, 240, 226, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(20, 50, 35, 0.14) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: radial-gradient(70% 60% at 50% 30%, #000 20%, transparent 75%);
   -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 20%, transparent 75%);
@@ -230,34 +231,3 @@ html:has(.lp) {
   }
 }
 
-/* Scroll story: the beat index flips these; scroll never writes to opacity directly. */
-.story-beat {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  pointer-events: none;
-  transition:
-    opacity 0.6s var(--lp-ease),
-    transform 0.7s var(--lp-ease);
-}
-.story-beat[data-on="true"] {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-.story-shot {
-  opacity: 0;
-  transform: scale(0.96);
-  transition:
-    opacity 0.55s var(--lp-ease),
-    transform 0.8s var(--lp-ease);
-}
-.story-shot[data-on="true"] {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .story-beat,
-  .story-shot {
-    transition: none;
-  }
-}

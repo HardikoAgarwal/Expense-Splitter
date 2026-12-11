@@ -35,7 +35,7 @@ export function SignupForm({
         event.preventDefault()
         onSubmit({ name, email, password, website })
       }}
-      className="space-y-4"
+      className="space-y-5"
     >
       <div className={FIELD}>
         <label htmlFor="su-name" className={FIELD_LABEL}>

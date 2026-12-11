@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { toast } from "sonner"
 
-import { Mark } from "@/components/mark"
+import { AuthShell } from "@/components/auth-shell"
 import { Notice } from "@/components/notice"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -31,15 +31,15 @@ export function ForgotPasswordScreen({ demo }: { demo: boolean }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-      <div className="pt-[max(1.25rem,env(safe-area-inset-top))] pb-2">
-        <Mark className="size-12" />
-        <h1 className="mt-5 text-[2rem] leading-none font-semibold tracking-tight">Reset password</h1>
-        <p className="mt-3 text-sm text-muted-foreground">We will email you a link to choose a new one.</p>
-      </div>
-
+    <AuthShell
+      panelTitle="Locked out? It happens."
+      panelBody="Enter your email and we will send a link to choose a new password. You will be back in a minute."
+      panelNote="Free · Private to your group"
+      heading="Reset password"
+      subheading="We will email you a link to choose a new one."
+    >
       {demo ? (
-        <div className="mt-4 space-y-4">
+        <div className="space-y-5">
           <Notice title="Demo mode">
             Email reset is off here. Sign in with a demo account, then change your password from Account.
           </Notice>
@@ -51,7 +51,7 @@ export function ForgotPasswordScreen({ demo }: { demo: boolean }) {
           </Link>
         </div>
       ) : sent ? (
-        <div className="mt-4 space-y-4">
+        <div className="space-y-5">
           <Notice title="Email sent">If that address has an account, a reset link is on its way.</Notice>
           <Link
             href="/login"
@@ -61,7 +61,7 @@ export function ForgotPasswordScreen({ demo }: { demo: boolean }) {
           </Link>
         </div>
       ) : (
-        <form onSubmit={(event) => void submit(event)} className="mt-2 space-y-4">
+        <form onSubmit={(event) => void submit(event)} className="space-y-5">
           <Input
             type="email"
             value={email}
@@ -79,6 +79,6 @@ export function ForgotPasswordScreen({ demo }: { demo: boolean }) {
           </Link>
         </form>
       )}
-    </main>
+    </AuthShell>
   )
 }

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 
-import { Mark } from "@/components/mark"
+import { AuthShell } from "@/components/auth-shell"
 import { Notice } from "@/components/notice"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -32,34 +32,19 @@ export function AuthScreen({ next, demo }: { next: string; demo: boolean }) {
   }
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[1.1fr_1fr]">
-      <aside className="gradient-hero relative hidden flex-col justify-between overflow-hidden p-12 lg:flex" aria-hidden>
-        <div className="flex items-center gap-3">
-          <Mark className="size-10" />
-          <span className="text-xl font-semibold tracking-tight">Hissa</span>
-        </div>
-        <div className="max-w-md">
-          <p className="text-[2.6rem] leading-[1.1] font-semibold tracking-tight">Split rent, groceries and everything in between.</p>
-          <p className="mt-4 text-base text-white/75">
-            One shared ledger for your flat. Everyone sees who paid, who owes, and settles up without the awkward maths.
-          </p>
-        </div>
-        <p className="text-sm text-white/60">Free · Private to your group</p>
-      </aside>
-    <main
-      id="main"
-      className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:max-w-lg lg:justify-center lg:px-12"
-    >
-      <div className="pt-[max(1.25rem,env(safe-area-inset-top))] pb-2 lg:pt-0">
-        <Mark className="size-12 lg:hidden" />
-        <h1 className="mt-5 text-[2.4rem] leading-none font-semibold tracking-tight lg:mt-0">
+    <AuthShell
+      panelTitle="Split rent, groceries and everything in between."
+      panelBody="One shared ledger for your flat. Everyone sees who paid, who owes, and settles up without the awkward maths."
+      panelNote="Free · Private to your group"
+      heading={
+        <>
           <span className="lg:hidden">Hissa</span>
           <span className="hidden lg:inline">Welcome back</span>
-        </h1>
-        <p className="mt-3 text-sm text-muted-foreground">Sign in to pick up where your group left off.</p>
-      </div>
-
-      <form onSubmit={submit} className="mt-2 space-y-4">
+        </>
+      }
+      subheading="Sign in to pick up where your group left off."
+    >
+      <form onSubmit={submit} className="space-y-5">
         <label htmlFor="login-email" className="sr-only">
           Email
         </label>
@@ -125,7 +110,6 @@ export function AuthScreen({ next, demo }: { next: string; demo: boolean }) {
           </div>
         </div>
       ) : null}
-    </main>
-    </div>
+    </AuthShell>
   )
 }

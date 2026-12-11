@@ -81,7 +81,7 @@ export function Story() {
             ))}
           </div>
 
-          <div className="order-1 mx-auto h-[min(40svh,430px)] lg:order-2 lg:h-[min(54svh,520px)]" style={{ aspectRatio: "390 / 925" }}>
+          <div className="order-1 mx-auto h-[min(42svh,440px)] lg:order-2 lg:h-[min(60svh,580px)]" style={{ aspectRatio: "390 / 895" }}>
             <div data-phone className="relative h-full w-full will-change-transform">
               {SCREENS.map((s, i) => (
                 <div key={s.src} data-shot className="absolute inset-0 will-change-transform" style={{ opacity: i === 0 ? 1 : 0 }}>

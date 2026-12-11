@@ -40,14 +40,20 @@ export function Ticker() {
 
 /* ---- Use cases: small interface sketches, each with something moving ---- */
 
+const SKETCH_SHADOW = "shadow-[inset_0_0_0_1px_var(--lp-line),0_22px_44px_-22px_rgba(20,50,35,0.45)]"
+
 function FlatSketch() {
-  const rows = [["Rent", "1st", "₹24,000"], ["Wi-Fi", "5th", "₹1,600"], ["Groceries", "Weekly", "₹9,200"]]
+  const rows = [["Rent", "Every 1st", "₹24,000"], ["Wi-Fi", "Every 5th", "₹1,600"], ["Groceries", "Weekly", "₹9,200"]]
   return (
-    <div className="absolute inset-x-6 top-16 rounded-2xl bg-white p-3 shadow-[inset_0_0_0_1px_var(--lp-line),0_20px_40px_-20px_rgba(20,50,35,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 sm:inset-x-10">
+    <div className={`w-full rounded-3xl bg-white p-4 sm:p-5 ${SKETCH_SHADOW}`}>
+      <div className="mb-2 flex items-center justify-between px-3">
+        <span className="lp-mono text-[var(--lp-faint)]">December · Flat 4B</span>
+        <span className="lp-mono rounded-full bg-[var(--lp-accent)]/10 px-2.5 py-1 text-[var(--lp-accent)]">3 recurring</span>
+      </div>
       {rows.map(([n, when, a], i) => (
-        <div key={n} style={{ ["--delay" as string]: `${i * 2.3}s` }} className="lp-row-hl flex items-center justify-between rounded-xl px-3 py-2.5">
-          <span className="flex items-center gap-2.5 text-sm font-medium"><span className="size-2 rounded-full bg-[var(--lp-accent)]" />{n}<span className="lp-mono text-[0.55rem] text-[var(--lp-faint)]">{when}</span></span>
-          <span className="money text-sm text-[var(--lp-muted)]">{a}</span>
+        <div key={n} style={{ ["--delay" as string]: `${i * 2.3}s` }} className="lp-row-hl flex items-center justify-between rounded-2xl px-3 py-3">
+          <span className="flex items-center gap-3 text-[0.95rem] font-medium"><span className="size-2 rounded-full bg-[var(--lp-accent)]" />{n}<span className="lp-mono text-[0.55rem] text-[var(--lp-faint)]">{when}</span></span>
+          <span className="money text-[0.95rem] text-[var(--lp-muted)]">{a}</span>
         </div>
       ))}
     </div>
@@ -56,15 +62,16 @@ function FlatSketch() {
 
 function TripSketch() {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 pt-8">
+    <div className="flex flex-col items-center gap-5">
       <div className="flex -space-x-3">
         {["#1f6b4a", "#2b4a6b", "#8a5a2b", "#6b2b4a", "#3b6b2b"].map((bg, i) => (
-          <span key={i} style={{ background: bg, ["--delay" as string]: `${i * 0.4}s` }} className="lp-bob flex size-12 items-center justify-center rounded-full text-xs font-semibold text-white ring-[3px] ring-white">{"AMKTR"[i]}</span>
+          <span key={i} style={{ background: bg, ["--delay" as string]: `${i * 0.4}s` }} className="lp-bob flex size-12 items-center justify-center rounded-full text-xs font-semibold text-white ring-[3px] ring-white sm:size-14">{"AMKTR"[i]}</span>
         ))}
       </div>
-      <div className="rounded-2xl bg-white px-5 py-3 text-center shadow-[inset_0_0_0_1px_var(--lp-line),0_16px_34px_-16px_rgba(20,50,35,0.4)]">
-        <p className="lp-mono text-[0.55rem] text-[var(--lp-faint)]">Goa · 5 friends</p>
-        <p className="money mt-0.5 text-2xl">₹48,600</p>
+      <div className={`rounded-3xl bg-white px-8 py-4 text-center ${SKETCH_SHADOW}`}>
+        <p className="lp-mono text-[0.6rem] text-[var(--lp-faint)]">Goa · 5 friends</p>
+        <p className="money mt-1 text-3xl">₹48,600</p>
+        <p className="lp-mono mt-1.5 text-[0.55rem] text-[var(--lp-accent)]">₹9,720 each</p>
       </div>
     </div>
   )
@@ -72,12 +79,14 @@ function TripSketch() {
 
 function CoupleSketch() {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 pt-8">
-      <div className="lp-swing relative h-[6px] w-[62%] rounded-full bg-[var(--lp-accent)]/70">
-        <span className="absolute -top-9 left-0 flex size-[3.1rem] -translate-x-1/3 items-center justify-center rounded-full bg-[var(--lp-accent)] text-sm font-semibold text-white shadow-lg">A</span>
-        <span className="absolute -top-9 right-0 flex size-[3.1rem] translate-x-1/3 items-center justify-center rounded-full bg-[#2b4a6b] text-sm font-semibold text-white shadow-lg">M</span>
+    <div className="flex w-full flex-col items-center gap-7">
+      <div className="relative w-[78%] max-w-[340px] pt-10">
+        <div className="lp-swing relative h-[6px] w-full rounded-full bg-[var(--lp-accent)]/70">
+          <span className="absolute -top-12 -left-1 flex size-12 items-center justify-center rounded-full bg-[var(--lp-accent)] text-sm font-semibold text-white shadow-lg">A</span>
+          <span className="absolute -top-12 -right-1 flex size-12 items-center justify-center rounded-full bg-[#2b4a6b] text-sm font-semibold text-white shadow-lg">M</span>
+        </div>
       </div>
-      <span className="rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-[inset_0_0_0_1px_var(--lp-line),0_12px_26px_-14px_rgba(20,50,35,0.4)]">Almost even · ₹320</span>
+      <span className={`rounded-full bg-white px-5 py-2.5 text-sm font-semibold ${SKETCH_SHADOW}`}>Almost even · ₹320</span>
     </div>
   )
 }
@@ -85,14 +94,15 @@ function CoupleSketch() {
 function DinnerSketch() {
   const items = [["Paneer tikka", "₹420"], ["Biryani", "₹560"], ["Mocktails ×2", "₹380"]]
   return (
-    <div className="absolute top-14 left-1/2 w-[min(78%,300px)] -translate-x-1/2 rotate-[-2deg] rounded-t-xl bg-white px-5 pt-4 pb-8 shadow-[inset_0_0_0_1px_var(--lp-line),0_20px_40px_-20px_rgba(20,50,35,0.45)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-0">
+    <div className={`w-full -rotate-2 rounded-2xl bg-white px-6 py-5 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:rotate-0 ${SKETCH_SHADOW}`}>
       <p className="lp-mono text-[0.55rem] text-[var(--lp-faint)]">O Pedro · Table 7</p>
       {items.map(([n, a], i) => (
-        <div key={n} className="mt-2 flex items-center justify-between border-b border-dashed border-[var(--lp-line-strong)] pb-1.5 text-sm">
+        <div key={n} className="mt-3 flex items-center justify-between border-b border-dashed border-[var(--lp-line-strong)] pb-2 text-[0.95rem]">
           <span>{n}</span>
           <span className="flex items-center gap-2"><span style={{ ["--delay" as string]: `${i * 1.4}s` }} className="lp-loop rounded-full bg-[var(--lp-accent)]/12 px-2 py-0.5 text-[0.6rem] font-semibold text-[var(--lp-accent)]">{["Aarav", "Meera", "Both"][i]}</span><span className="money text-[var(--lp-muted)]">{a}</span></span>
         </div>
       ))}
+      <p className="mt-3 flex justify-between text-sm font-semibold"><span>Total</span><span className="money">₹1,360</span></p>
     </div>
   )
 }
@@ -136,10 +146,10 @@ export function UseCases() {
               <div
                 key={i}
                 aria-hidden={active !== i}
-                className="absolute inset-x-0 top-1/2 h-[240px] -translate-y-1/2 scale-[1.2] transition-opacity duration-700 sm:scale-[1.3]"
+                className="absolute inset-0 flex items-center justify-center px-6 transition-opacity duration-700 sm:px-14"
                 style={{ opacity: active === i ? 1 : 0, pointerEvents: active === i ? "auto" : "none" }}
               >
-                {active === i ? sketch : null}
+                <div className="w-full max-w-[440px] [&>*]:mx-auto">{active === i ? sketch : null}</div>
               </div>
             ))}
           </div>
@@ -282,16 +292,20 @@ export function Faq() {
 }
 
 export function Closing() {
+  const cols: [string, [string, string][]][] = [
+    ["Explore", [["How it works", "#how"], ["Features", "#features"], ["Who it's for", "#for"], ["Questions", "#faq"]]],
+    ["Account", [["Sign in", "/login"], ["Forgot password", "/forgot-password"]]],
+  ]
   return (
-    <section className="px-3 pt-6 pb-4 sm:px-6" aria-labelledby="closing-title">
-      <div className="gradient-hero relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem]">
+    <section className="mt-6" aria-labelledby="closing-title">
+      <div className="gradient-hero relative overflow-hidden rounded-t-[2.5rem] sm:rounded-t-[4rem]">
         <div aria-hidden className="lp-grid absolute inset-0 opacity-70" />
-        <div aria-hidden className="absolute -top-24 -left-20 size-96 rounded-full bg-[#7be0ae]/25 blur-3xl" />
-        <div aria-hidden className="absolute -right-24 bottom-10 size-96 rounded-full bg-[#f3e3bd]/20 blur-3xl" />
+        <div aria-hidden className="lp-spot absolute -top-24 -left-20 size-[26rem] rounded-full bg-[#7be0ae]/25 blur-3xl" />
+        <div aria-hidden className="lp-spot absolute -right-24 bottom-24 size-[28rem] rounded-full bg-[#f3e3bd]/20 blur-3xl" style={{ ["--delay" as string]: "-6s" }} />
 
-        <div className="relative grid items-center gap-8 overflow-hidden px-7 pt-16 sm:px-14 md:grid-cols-[1.2fr_0.8fr] md:pt-0">
-          <div className="pb-2 md:py-24">
-            <h2 id="closing-title" className="lp-display max-w-xl text-[clamp(2.3rem,5.6vw,4.6rem)] text-white">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 overflow-hidden px-6 pt-20 sm:px-8 md:grid-cols-[1.2fr_0.8fr] md:pt-0">
+          <div className="pb-2 md:py-28">
+            <h2 id="closing-title" className="lp-display max-w-xl text-[clamp(2.4rem,5.8vw,4.8rem)] text-white">
               Keep the <span className="lp-serif">peace.</span> Split the rest.
             </h2>
             <p className="mt-5 max-w-md text-white/75">{CLOSING.sub}</p>
@@ -303,35 +317,39 @@ export function Closing() {
               <span className="lp-mono rounded-full px-4 py-3 text-white/70 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.22)]">Invite only</span>
             </div>
           </div>
-          <div className="relative mx-auto -mb-28 h-[min(70vw,380px)] md:mt-16 md:mb-0 md:h-[430px] md:translate-y-16" style={{ aspectRatio: "390 / 925" }}>
+          <div className="relative mx-auto -mb-28 h-[min(72vw,390px)] md:mt-20 md:mb-0 md:h-[460px] md:translate-y-16" style={{ aspectRatio: "390 / 895" }}>
             <Phone src="/landing/balances.jpg" alt="The balances screen in Hissa" className="h-full w-full" />
           </div>
         </div>
 
-        <div className="relative border-t border-white/12 px-7 pt-12 sm:px-14">
-          <div className="flex flex-col justify-between gap-10 sm:flex-row">
+        <footer className="relative border-t border-white/12">
+          <div className="mx-auto grid max-w-6xl gap-12 px-6 pt-14 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
             <div className="max-w-xs">
               <div className="flex items-center gap-2.5 text-white">
-                <Mark className="size-9" />
-                <span className="text-xl font-semibold tracking-tight">Hissa</span>
+                <Mark className="size-10" />
+                <span className="text-2xl font-semibold tracking-tight">Hissa</span>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-white/65">Split rent, groceries and everything in between. Private groups, paise-exact, settled over UPI.</p>
             </div>
-            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-16 gap-y-3 text-sm text-white/70">
-              <span className="lp-mono col-span-2 text-white/40">Explore</span>
-              <a href="#how" className="hover:text-white">How it works</a>
-              <a href="#features" className="hover:text-white">Features</a>
-              <a href="#for" className="hover:text-white">Who it&apos;s for</a>
-              <a href="#faq" className="hover:text-white">Questions</a>
-              <Link href="/login" className="hover:text-white">Sign in</Link>
-            </nav>
+            {cols.map(([title, links]) => (
+              <nav key={title} aria-label={title}>
+                <p className="lp-mono text-white/40">{title}</p>
+                <ul className="mt-4 space-y-3 text-[0.95rem] text-white/75">
+                  {links.map(([label, href]) => (
+                    <li key={label}>
+                      {href.startsWith("/") ? <Link href={href} className="hover:text-white">{label}</Link> : <a href={href} className="hover:text-white">{label}</a>}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
-          <p className="lp-mono mt-10 flex items-center justify-between text-white/45">
-            <span>© {new Date().getFullYear()} Hissa</span>
-            <span>Made for shared homes</span>
-          </p>
-          <p aria-hidden className="lp-serif pointer-events-none -mb-[0.2em] select-none text-center text-[clamp(7rem,30vw,25rem)] leading-[0.85] text-white/[0.09]">Hissa</p>
-        </div>
+          <div className="mx-auto mt-14 flex max-w-6xl items-center justify-between border-t border-white/12 px-6 py-5 sm:px-8">
+            <span className="lp-mono text-white/45">© {new Date().getFullYear()} Hissa</span>
+            <span className="lp-mono text-white/45">Made for shared homes</span>
+          </div>
+          <p aria-hidden className="lp-serif pointer-events-none -mt-2 -mb-[0.22em] select-none text-center text-[clamp(8rem,32vw,28rem)] leading-[0.85] text-white/[0.08]">Hissa</p>
+        </footer>
       </div>
     </section>
   )

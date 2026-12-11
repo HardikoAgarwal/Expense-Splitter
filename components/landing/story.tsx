@@ -45,7 +45,7 @@ export function Story() {
       shots.forEach((sh, i) => {
         const d = i - index
         const ad = Math.min(Math.abs(d), 2)
-        sh.style.transform = `translate3d(${(-50 + d * 92).toFixed(1)}%, ${ad * 2.5}%, 0) scale(${(1 - 0.12 * ad).toFixed(2)})`
+        sh.style.transform = `translate3d(${(-50 + d * 100).toFixed(1)}%, ${ad * 2.5}%, 0) scale(${(1 - 0.12 * ad).toFixed(2)})`
         sh.style.opacity = ad === 0 ? "1" : ad === 1 ? "0.6" : "0"
         sh.style.zIndex = String(10 - ad * 3)
       })
@@ -81,11 +81,11 @@ export function Story() {
           </div>
 
           <div className="relative mx-auto grid w-full max-w-[1240px] flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_620px_minmax(0,1fr)] lg:gap-8">
-            <div aria-hidden className="pointer-events-none absolute inset-y-[-1.5rem] left-0 z-20 hidden w-[calc(50%-150px)] lg:block" style={{ background: "linear-gradient(to right, rgba(247,244,238,0.9), rgba(247,244,238,0.62) 72%, rgba(247,244,238,0.15))", backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", maskImage: "linear-gradient(to right, #000 70%, transparent)", WebkitMaskImage: "linear-gradient(to right, #000 70%, transparent)" }} />
-            <div aria-hidden className="pointer-events-none absolute inset-y-[-1.5rem] right-0 z-20 hidden w-[calc(50%-150px)] lg:block" style={{ background: "linear-gradient(to left, rgba(247,244,238,0.9), rgba(247,244,238,0.62) 72%, rgba(247,244,238,0.15))", backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", maskImage: "linear-gradient(to left, #000 70%, transparent)", WebkitMaskImage: "linear-gradient(to left, #000 70%, transparent)" }} />
+            <div aria-hidden className="pointer-events-none absolute inset-y-[-1.5rem] left-0 z-[8] hidden w-[calc(50%-110px)] lg:block" style={{ background: "linear-gradient(to right, rgba(247,244,238,0.9), rgba(247,244,238,0.6) 60%, rgba(247,244,238,0.1))", backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", maskImage: "linear-gradient(to right, #000 30%, rgba(0,0,0,0.55) 62%, transparent)", WebkitMaskImage: "linear-gradient(to right, #000 30%, rgba(0,0,0,0.55) 62%, transparent)" }} />
+            <div aria-hidden className="pointer-events-none absolute inset-y-[-1.5rem] right-0 z-[8] hidden w-[calc(50%-110px)] lg:block" style={{ background: "linear-gradient(to left, rgba(247,244,238,0.9), rgba(247,244,238,0.6) 60%, rgba(247,244,238,0.1))", backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", maskImage: "linear-gradient(to left, #000 30%, rgba(0,0,0,0.55) 62%, transparent)", WebkitMaskImage: "linear-gradient(to left, #000 30%, rgba(0,0,0,0.55) 62%, transparent)" }} />
             <div className="relative z-30 order-2 h-[9.5rem] lg:order-1 lg:h-72">
               {STAGE.steps.map((step, i) => (
-                <div key={step.n} data-copy className={`absolute inset-0 flex flex-col justify-center text-center lg:items-end lg:pr-4 lg:text-right ${SLIDE}`} style={{ opacity: i === 0 ? 1 : 0 }}>
+                <div key={step.n} data-copy className={`absolute inset-0 flex flex-col justify-center text-center lg:items-end lg:pr-10 lg:text-right ${SLIDE}`} style={{ opacity: i === 0 ? 1 : 0 }}>
                   <span className="lp-serif text-[3.2rem] leading-none text-[var(--lp-accent)] lg:text-[5.5rem]">{step.n}</span>
                   <h3 className="mt-2 text-[1.3rem] leading-tight font-bold tracking-tight text-[var(--lp-text)] sm:text-[1.6rem] lg:max-w-[22rem]">{step.title}</h3>
                   <p className="mt-2 hidden text-[1.02rem] leading-relaxed font-medium text-[#3b4d43] sm:block lg:max-w-[21rem]">{step.body}</p>
@@ -95,7 +95,7 @@ export function Story() {
 
             <div className="order-1 relative mx-auto h-[min(44svh,470px)] lg:order-2 lg:h-[min(66svh,640px)]" style={{ aspectRatio: "390 / 895" }}>
               {SCREENS.map((s, i) => (
-                <div key={s.src} data-shot className={`absolute top-0 left-1/2 h-full w-full ${SLIDE}`} style={{ opacity: i === 0 ? 1 : 0.6, transform: `translate3d(${-50 + i * 92}%, 0, 0)` }}>
+                <div key={s.src} data-shot className={`absolute top-0 left-1/2 h-full w-full ${SLIDE}`} style={{ opacity: i === 0 ? 1 : 0.6, transform: `translate3d(${-50 + i * 100}%, 0, 0)` }}>
                   <Phone src={s.src} alt={s.alt} priority={i === 0} className="h-full w-full" />
                 </div>
               ))}
@@ -103,7 +103,7 @@ export function Story() {
 
             <div className="relative z-30 order-3 hidden h-24 lg:block">
               {STAGE.steps.map((step) => (
-                <div key={step.n} data-note className={`absolute inset-0 flex items-center pl-4 ${SLIDE}`} style={{ opacity: 0 }}>
+                <div key={step.n} data-note className={`absolute inset-0 flex items-center pl-10 ${SLIDE}`} style={{ opacity: 0 }}>
                   <span className="flex items-center gap-3 rounded-full bg-[var(--lp-accent)] px-6 py-4 text-[0.95rem] font-semibold whitespace-nowrap text-white shadow-[0_20px_44px_-16px_rgba(31,107,74,0.7)]">
                     <span className="size-2.5 shrink-0 rounded-full bg-white" />
                     {step.note}

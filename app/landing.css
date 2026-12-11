@@ -1,0 +1,263 @@
+/* Landing page. Scoped to .lp so the signed-in app keeps its own theme. */
+.lp {
+  --lp-bg: #06100b;
+  --lp-bg-2: #091611;
+  --lp-surface: #0d1b15;
+  --lp-surface-2: #11231b;
+  --lp-line: rgba(214, 240, 226, 0.09);
+  --lp-line-strong: rgba(214, 240, 226, 0.16);
+  --lp-text: #ecf4ef;
+  --lp-muted: #8ea599;
+  --lp-faint: #5d7468;
+  --lp-accent: #74d6a6;
+  --lp-accent-deep: #1f6b4a;
+  --lp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --lp-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: var(--lp-bg);
+  color: var(--lp-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  overflow-x: clip;
+  position: relative;
+  color-scheme: dark;
+}
+
+html:has(.lp) {
+  background: #06100b;
+  overflow-x: clip;
+}
+
+.lp ::selection {
+  background: var(--lp-accent);
+  color: #04110a;
+}
+
+.lp a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lp :focus-visible {
+  outline: 2px solid var(--lp-accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.lp-mono {
+  font-family: var(--font-lp-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--lp-accent);
+}
+.lp-eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.lp-serif {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  padding-inline: 0.06em;
+}
+
+.lp-display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.lp-card {
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(180deg, var(--lp-surface-2), var(--lp-surface));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px var(--lp-line);
+  overflow: hidden;
+}
+
+.lp-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    transform 0.25s var(--lp-ease),
+    background-color 0.2s,
+    box-shadow 0.25s;
+}
+.lp-pill:active {
+  transform: scale(0.97);
+}
+
+.lp-pill-solid {
+  background: var(--lp-text);
+  color: #06100b;
+}
+.lp-pill-solid:hover {
+  background: #fff;
+  box-shadow: 0 10px 40px -10px rgba(116, 214, 166, 0.55);
+}
+
+.lp-pill-ghost {
+  color: var(--lp-text);
+  box-shadow: inset 0 0 0 1px var(--lp-line-strong);
+}
+.lp-pill-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Reveals: hidden only once script has marked the page, so nothing is lost without JavaScript. */
+.lp-js .lp [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.9s var(--lp-ease),
+    transform 0.9s var(--lp-ease);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.lp-js .lp [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero headline: words rise out of a mask, on load, with no script. */
+.lp-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.lp-word > span {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0);
+  animation: lp-rise 1.1s var(--lp-ease) forwards;
+  animation-delay: calc(0.15s + var(--w, 0) * 0.09s);
+}
+@keyframes lp-rise {
+  to {
+    transform: none;
+  }
+}
+
+.lp-fade-up {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: lp-fade-up 1s var(--lp-ease) forwards;
+  animation-delay: calc(0.55s + var(--d, 0) * 0.1s);
+}
+@keyframes lp-fade-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Ticker */
+.lp-ticker {
+  display: flex;
+  width: max-content;
+  animation: lp-ticker 46s linear infinite;
+}
+@keyframes lp-ticker {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* A faint dotted grid that fades out toward the edges. */
+.lp-grid {
+  background-image: radial-gradient(rgba(214, 240, 226, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(70% 60% at 50% 30%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 20%, transparent 75%);
+}
+
+.lp-float {
+  animation: lp-float 7s ease-in-out infinite;
+}
+@keyframes lp-float {
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes lp-pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-js .lp [data-reveal],
+  .lp-fade-up,
+  .lp-word > span {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .lp-ticker,
+  .lp-float {
+    animation: none;
+  }
+}
+
+@media (hover: none) {
+  .lp-hover-only {
+    display: none;
+  }
+}
+
+/* Scroll story: the beat index flips these; scroll never writes to opacity directly. */
+.story-beat {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  pointer-events: none;
+  transition:
+    opacity 0.6s var(--lp-ease),
+    transform 0.7s var(--lp-ease);
+}
+.story-beat[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.story-shot {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.55s var(--lp-ease),
+    transform 0.8s var(--lp-ease);
+}
+.story-shot[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-beat,
+  .story-shot {
+    transition: none;
+  }
+}

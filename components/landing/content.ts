@@ -1,0 +1,81 @@
+/** Every word on the landing page. Hissa's own demo names (Aarav, Meera, Kabir, Tara) are placeholders. */
+export const NAV_LINKS = [
+  { label: "How it works", href: "#how" },
+  { label: "Features", href: "#features" },
+  { label: "Who it's for", href: "#for" },
+  { label: "Get in", href: "#invite" },
+]
+
+export const HERO = {
+  eyebrow: "Shared expenses, settled",
+  lines: [["Split", "the", "bill."], ["Keep", "the", "peace."]],
+  serifWord: "peace.",
+  sub: "One shared ledger for your flat, your trip or your friend group. Everyone sees who paid and who owes, and settles up over UPI without the awkward maths.",
+  note: "Invite only. Ask someone in your group for a link.",
+}
+
+export const READOUTS = [
+  { k: "Accuracy", v: "Paise-exact" },
+  { k: "Settle up", v: "UPI, one tap" },
+  { k: "Access", v: "Invite only" },
+  { k: "Install", v: "Home screen app" },
+]
+
+export const TICKER = [
+  "Rent on the 1st",
+  "Groceries, all month",
+  "Goa, five friends",
+  "Wi-Fi and the electricity",
+  "Dinner at O Pedro",
+  "Who paid for the cab",
+  "A weekend in Coorg",
+  "The cleaner, fortnightly",
+]
+
+export const STAGE = {
+  eyebrow: "How it works",
+  title: "Twelve debts in. Three payments out.",
+  titleSerif: "Three",
+  steps: [
+    { n: "01", title: "Everyone adds what they spend", body: "Rent, groceries, the Wi-Fi, a round of dinner. Log it in seconds and choose who shares it." },
+    { n: "02", title: "Every cost splits itself", body: "Equal, exact amounts or only the people involved. Each share is tracked to the paisa." },
+    { n: "03", title: "Balances net out", body: "Hissa adds up what each person paid against what they owe. Positive means you are owed." },
+    { n: "04", title: "The fewest payments settle it", body: "Instead of everyone paying everyone, a handful of transfers clears the whole group." },
+  ],
+}
+
+export const BENTO = {
+  eyebrow: "Features",
+  title: "Everything a shared home needs, and nothing it doesn't.",
+  titleSerif: "nothing",
+  sub: "Built for the things that actually go wrong when people split costs: unfair shares, forgotten payments, silent disagreements.",
+}
+
+export const FOR = {
+  eyebrow: "Who it's for",
+  title: "Made for how people actually share.",
+  titleSerif: "share.",
+  scenes: [
+    { tag: "Flatmates", title: "Rent on the 1st, everything else all month", body: "Recurring rent, bills and groceries in one ledger, with a summary of where the month went." },
+    { tag: "Trips", title: "Five friends, one trip, one ledger", body: "Add costs as they happen. Split only among the people who were there. Settle on the way home." },
+    { tag: "Couples", title: "Shared life, without the spreadsheet", body: "Keep a running balance that stays fair and never needs a conversation to untangle." },
+    { tag: "Dinners", title: "Split the bill, not the evening", body: "Everyone has a different order. Choose exact amounts and move on with your night." },
+  ],
+}
+
+export const JOURNEY = {
+  eyebrow: "Get in",
+  title: "From invite to settled in minutes.",
+  titleSerif: "settled",
+  steps: [
+    { title: "Get an invite", body: "Hissa is private. Someone in your group shares a link or a short code, and nobody else can walk in." },
+    { title: "Create your account", body: "Choose your name, email and password on the invite page. You land straight inside the group." },
+    { title: "Add the first expense", body: "Log what you paid. Everyone sees it at once, and the balances start working for you." },
+  ],
+}
+
+export const CLOSING = {
+  title: "Keep the peace. Split the rest.",
+  titleSerif: "peace.",
+  sub: "Already have an invite? Sign in and pick up where your group left off.",
+}

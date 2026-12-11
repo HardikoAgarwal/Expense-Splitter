@@ -1,14 +1,12 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowUpRightIcon, CarIcon, HomeIcon, PlaneIcon, PlusIcon, ShoppingCartIcon, UtensilsIcon, ZapIcon } from "lucide-react"
 
-import { CLOSING, FAQ, FOR, JOURNEY } from "@/components/landing/content"
+import { CLOSING, FAQ, FOR } from "@/components/landing/content"
 import { Phone } from "@/components/landing/phone"
 import { Mark } from "@/components/mark"
-import { driveView } from "@/lib/scroll/engine"
-import { clamp, range } from "@/lib/scroll/math"
 
 const TICKER_ITEMS = [
   { icon: HomeIcon, label: "Rent", amount: "₹24,000" },
@@ -188,75 +186,6 @@ export function UseCases() {
               )
             })}
           </ul>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ---- Journey: a line draws itself across three steps as you scroll past ---- */
-
-export function Journey() {
-  const root = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const el = root.current
-    if (!el) return
-    const line = el.querySelector<HTMLElement>("[data-line]")
-    const dots = [...el.querySelectorAll<HTMLElement>("[data-dot]")]
-    return driveView(el, (p) => {
-      const t = range(p, 0.3, 0.7)
-      if (line) line.style.transform = `scaleX(${t.toFixed(3)})`
-      dots.forEach((d, i) => {
-        const on = clamp((t - i * 0.5) * 8)
-        d.style.transform = `scale(${(0.6 + 0.4 * on).toFixed(3)})`
-        d.style.opacity = (0.4 + 0.6 * on).toFixed(3)
-      })
-    })
-  }, [])
-
-  const visuals = [
-    <div key="1" className="flex items-center gap-2 rounded-full bg-white py-2 pr-4 pl-2 text-xs shadow-[inset_0_0_0_1px_var(--lp-line)]">
-      <span className="flex size-7 items-center justify-center rounded-full bg-[var(--lp-accent)] text-white"><ArrowUpRightIcon className="size-3.5" /></span>
-      <span className="lp-mono text-[0.58rem] normal-case">hissa.app/join/F4B-2K9</span>
-    </div>,
-    <div key="2" className="w-full space-y-2 rounded-2xl bg-white p-3.5 shadow-[inset_0_0_0_1px_var(--lp-line)]">
-      <span className="block h-8 rounded-lg bg-[var(--lp-bg-2)] px-3 text-xs leading-8 text-[var(--lp-muted)]">Aarav Mehta</span>
-      <span className="block h-8 rounded-lg bg-[var(--lp-bg-2)] px-3 text-xs leading-8 text-[var(--lp-muted)]">aarav@example.com</span>
-      <span className="lp-shimmer block h-9 rounded-lg bg-[var(--lp-accent)] text-center text-xs leading-9 font-semibold text-white">Join Flat 4B</span>
-    </div>,
-    <div key="3" className="flex w-full items-center justify-between rounded-2xl bg-white p-3.5 shadow-[inset_0_0_0_1px_var(--lp-line)]">
-      <span className="text-sm font-medium">Dinner at O Pedro</span>
-      <span className="money lp-loop text-sm text-[var(--lp-accent)]">₹3,600</span>
-    </div>,
-  ]
-
-  return (
-    <section ref={root} id="invite" className="px-5 py-28 sm:px-8 sm:py-36" aria-labelledby="journey-title">
-      <div className="mx-auto max-w-6xl">
-        <div data-reveal className="max-w-2xl">
-          <p className="lp-mono lp-eyebrow">{JOURNEY.eyebrow}</p>
-          <h2 id="journey-title" className="lp-display mt-4 text-[clamp(2.1rem,5vw,4rem)]">
-            From invite to <span className="lp-serif text-[var(--lp-accent)]">settled</span> in minutes.
-          </h2>
-        </div>
-
-        <div className="relative mt-16">
-          <span aria-hidden className="absolute top-[13px] right-[16.6%] left-[16.6%] hidden h-[2px] rounded-full bg-[var(--lp-line-strong)] md:block">
-            <span data-line className="block h-full origin-left rounded-full bg-[var(--lp-accent)]" style={{ transform: "scaleX(0)" }} />
-          </span>
-          <ol className="grid gap-10 md:grid-cols-3 md:gap-6">
-            {JOURNEY.steps.map((step, i) => (
-              <li key={step.title} data-reveal style={{ ["--i" as string]: i }} className="flex flex-col items-center text-center">
-                <span data-dot className="relative z-10 flex size-7 items-center justify-center rounded-full bg-[var(--lp-accent)] text-xs font-semibold text-white ring-[6px] ring-[var(--lp-bg)]">{i + 1}</span>
-                <div className="lp-card mt-6 w-full p-6">
-                  <div className="mx-auto flex h-[150px] max-w-[280px] items-center justify-center">{visuals[i]}</div>
-                </div>
-                <h3 className="mt-6 text-xl font-semibold tracking-tight">{step.title}</h3>
-                <p className="mt-2 max-w-xs text-[0.96rem] leading-relaxed text-[var(--lp-muted)]">{step.body}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </div>
     </section>

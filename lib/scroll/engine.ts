@@ -77,3 +77,9 @@ export function scrollToTarget(selector: string) {
 export function scrollY() {
   return window.scrollY
 }
+
+/** Glide to a scroll position (used to settle pinned scenes on a step). */
+export function scrollToY(y: number, duration = 0.9) {
+  if (lenis) lenis.scrollTo(y, { duration, easing: (t: number) => 1 - (1 - t) ** 3 })
+  else window.scrollTo({ top: y, behavior: "smooth" })
+}

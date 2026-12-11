@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 
 import { STAGE } from "@/components/landing/content"
 import { Phone } from "@/components/landing/phone"
-import { drive } from "@/lib/scroll/engine"
+import { drive, onFrame, scrollToY, scrollY } from "@/lib/scroll/engine"
 import { clamp, range, smoothstep } from "@/lib/scroll/math"
 
 const SCREENS = [
@@ -33,10 +33,13 @@ export function Story() {
     const labels = [...el.querySelectorAll<HTMLElement>("[data-label]")]
     const count = STAGE.steps.length
 
-    return drive(el, (p) => {
-      const u = p * count
+    const stopDrive = drive(el, (p) => {
+      // Intro and outro windows: the phones start fanned wide and small, close up into the steps, and fan out again.
+      const edge = (1 - range(p, 0, 0.08)) + range(p, 0.92, 1)
+      const q = clamp((p - 0.08) / 0.84)
+      const u = q * count
       const weight = (i: number) => 1 - smoothstep(range(Math.abs(u - (i + 0.5)), 0.26, 0.74))
-      const sharp = (i: number) => 1 - smoothstep(range(Math.abs(u - (i + 0.5)), 0.2, 0.5))
+      const sharp = (i: number) => (1 - smoothstep(range(Math.abs(u - (i + 0.5)), 0.2, 0.5))) * (1 - edge)
       copy.forEach((c, i) => {
         const w = sharp(i)
         c.style.opacity = w.toFixed(3)
@@ -47,21 +50,60 @@ export function Story() {
         n.style.opacity = w.toFixed(3)
         n.style.transform = `translate3d(${((1 - w) * 24).toFixed(1)}px, 0, 0)`
       })
-      // A carousel on the scroll: neighbours stand either side of the active screen, smaller and fainter.
       shots.forEach((sh, i) => {
         const d = i + 0.5 - u
         const ad = Math.min(Math.abs(d), 1.7)
-        sh.style.transform = `translate3d(${(-50 + d * 106).toFixed(2)}%, ${(ad * 2.5).toFixed(2)}%, 0) scale(${(1 - 0.15 * ad).toFixed(3)})`
-        sh.style.opacity = (1 - 0.62 * Math.min(ad, 1) - 0.38 * range(ad, 1, 1.7)).toFixed(3)
-        sh.style.zIndex = String(Math.round((2 - ad) * 10))
+        const fan = i - (count - 1) / 2 // resting hand of cards, used at the start and the end
+        const x = (1 - edge) * d * 106 + edge * fan * 70
+        const y = (1 - edge) * ad * 2.5 + edge * Math.abs(fan) * 3
+        const scale = (1 - edge) * (1 - 0.15 * ad) + edge * (0.8 - Math.abs(fan) * 0.03)
+        const live = 1 - 0.62 * Math.min(ad, 1) - 0.38 * range(ad, 1, 1.7)
+        sh.style.transform = `translate3d(${(-50 + x).toFixed(2)}%, ${y.toFixed(2)}%, 0) scale(${scale.toFixed(3)}) rotate(${(fan * 6 * edge).toFixed(2)}deg)`
+        sh.style.opacity = ((1 - edge) * live + edge * 0.96).toFixed(3)
+        sh.style.zIndex = String(Math.round((1 - edge) * (2 - ad) * 10 + edge * (10 - Math.abs(fan) * 3)))
       })
       bars.forEach((b, i) => (b.style.transform = `scaleX(${clamp(u - i).toFixed(3)})`))
-      labels.forEach((l, i) => (l.style.opacity = (0.4 + 0.6 * weight(i)).toFixed(3)))
+      labels.forEach((l, i) => (l.style.opacity = ((0.4 + 0.6 * weight(i)) * (1 - edge)).toFixed(3)))
     })
+
+    // Settle on a step: when scrolling stops between steps, glide to the nearest step centre.
+    // The first and last stretch stay free so you can always scroll in and out.
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    let lastY = scrollY()
+    let idleSince = performance.now()
+    let settling = 0
+    const stopSnap = reduced
+      ? () => {}
+      : onFrame((time) => {
+          const y = scrollY()
+          if (Math.abs(y - lastY) > 0.5) {
+            lastY = y
+            idleSince = time
+            return
+          }
+          if (time - idleSince < 160 || time < settling) return
+          const rect = el.getBoundingClientRect()
+          const travel = rect.height - window.innerHeight
+          const p = clamp(-rect.top / Math.max(1, travel))
+          if (p < 0.06 || p > 0.94) return
+          const q = clamp((p - 0.08) / 0.84)
+          const target = 0.08 + ((Math.round(q * count - 0.5) + 0.5) / count) * 0.84
+          const targetY = y + (target - p) * travel
+          idleSince = Infinity
+          if (Math.abs(targetY - y) > 2) {
+            settling = time + 1100
+            scrollToY(targetY, 0.8)
+          }
+        })
+
+    return () => {
+      stopDrive()
+      stopSnap()
+    }
   }, [])
 
   return (
-    <section ref={section} id="how" className="relative px-5 sm:px-8" style={{ height: `${STAGE.steps.length * 95 + 40}svh` }} aria-labelledby="story-title">
+    <section ref={section} id="how" className="relative px-5 sm:px-8" style={{ height: `${STAGE.steps.length * 100 + 70}svh` }} aria-labelledby="story-title">
       <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center gap-4 pt-16 pb-5 sm:gap-6">
         <div className="text-center">
           <p className="lp-mono lp-eyebrow justify-center">{STAGE.eyebrow}</p>
@@ -70,7 +112,7 @@ export function Story() {
           </h2>
         </div>
 
-        <div className="grid w-full max-w-5xl flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_640px_minmax(0,1fr)] lg:gap-4">
+        <div className="grid w-full max-w-[1280px] flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_800px_minmax(0,1fr)] lg:gap-0">
           <div className="relative order-2 h-[8.5rem] lg:order-1 lg:h-56">
             {STAGE.steps.map((step, i) => (
               <div key={step.n} data-copy className="absolute inset-0 flex flex-col justify-center text-center will-change-transform lg:items-end lg:text-right" style={{ opacity: i === 0 ? 1 : 0 }}>
@@ -81,7 +123,7 @@ export function Story() {
             ))}
           </div>
 
-          <div className="order-1 relative mx-auto h-[min(44svh,460px)] w-full max-w-[560px] [mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)] lg:order-2 lg:h-[min(66svh,640px)] lg:w-[640px] lg:max-w-none">
+          <div className="order-1 relative mx-auto h-[min(44svh,460px)] w-full max-w-[560px] [mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)] lg:order-2 lg:h-[min(70svh,680px)] lg:w-[800px] lg:max-w-none">
             {SCREENS.map((s, i) => (
               <div key={s.src} data-shot className="absolute top-0 left-1/2 h-full will-change-transform" style={{ aspectRatio: "390 / 895", opacity: i === 0 ? 1 : 0.4 }}>
                 <Phone src={s.src} alt={s.alt} priority={i === 0} className="h-full w-full" />

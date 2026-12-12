@@ -7,7 +7,7 @@ export const NAV_LINKS = [
 ]
 
 export const HERO = {
-  eyebrow: "Shared expenses, settled",
+  eyebrow: "Free expense splitter for flatmates and friends",
   lines: [["Split", "the", "bill."], ["Keep", "the", "peace."]],
   serifWord: "peace.",
   sub: "One shared ledger for your flat, your trip or your friend group. Everyone sees who paid and who owes, and settles up over UPI without the awkward maths.",

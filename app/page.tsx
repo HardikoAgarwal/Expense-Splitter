@@ -3,10 +3,11 @@ import { redirect } from "next/navigation"
 
 import { Landing } from "@/components/landing"
 import { getSessionUser } from "@/lib/queries"
+import { socialMeta } from "@/lib/site"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  openGraph: { url: "/" },
+  ...socialMeta({ path: "/" }),
 }
 
 export default async function HomePage() {

@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // Signed-in screens: nothing here is useful in search results.
-        disallow: ["/groups", "/activity", "/summary", "/account", "/admin", "/api"],
+        disallow: ["/groups", "/activity", "/summary", "/account", "/admin", "/api", "/invite", "/join", "/welcome", "/reset-password"],
       },
     ],
     sitemap: `${siteUrl()}/sitemap.xml`,
